@@ -1,0 +1,42 @@
+/* Shared typography and photography keep the core preview consistent with the expanded site. */
+.core .co-strip .wrap{align-items:center;gap:18px}
+.core .co-strip .wrap>span:first-child{margin-right:auto}
+.core .co-strip a{display:inline-flex;align-items:center;gap:4px;min-height:40px}
+.core .co-strip a span{margin:0}
+.core .menu-toggle,.core .nav-more summary,.core .main-nav a{min-height:44px}
+.core .main-nav a,.core .nav-more summary{display:flex;align-items:center;gap:5px}
+.core .nav-more summary{cursor:pointer}
+.core .co-hero .actions{align-items:center}
+.core .co-hero .text-link,.core .co-box .text-link,.core-cross .text-link{min-height:44px;display:inline-flex;gap:5px;align-items:center}
+.core .co-box .text-link{overflow-wrap:anywhere}
+.core-group .co-box{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.core-group .co-box>p:not(.eyebrow){max-width:52ch;margin-bottom:18px}
+.core-group .co-box>a{margin-top:auto}
+.core-group h2{margin-bottom:24px}
+.core .co-main .closing{margin-block:0 48px}
+.core-cross{display:flex;align-items:center;justify-content:center;background:var(--foam);gap:14px;flex-wrap:wrap;text-align:center;padding:20px 24px;margin:24px auto 36px;border-radius:18px}
+.core .co-hero img{object-fit:cover}
+.core .co-box h3{line-height:1.16}
+.core .co-main,.core .co-main .co-box,.core .co-main .actions,.core .co-main .co-hero>div{min-width:0}
+.core .co-main .actions .button,.core .closing .button{white-space:normal;text-align:center;line-height:1.35}
+.core .co-main .co-hero h1{font-size:clamp(2.6rem,5.1vw,5.25rem);line-height:1.04}
+.core .footer-bottom{font-size:.82rem}
+.core .peek summary{min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.core .class-insight summary{min-height:44px}
+@media(max-width:760px){
+ .core .co-strip .wrap{gap:10px;font-size:.74rem;line-height:1.25}
+ .core .co-strip a{min-height:44px;font-size:.74rem}
+ .core .co-strip a span{display:none}
+ .core .nav-wrap.is-open{overflow-y:auto;max-height:calc(100dvh - 118px)}
+ .core .co-main .co-hero h1{font-size:clamp(2.05rem,9.3vw,3.6rem)}
+ .core .co-main .actions .button,.core .closing .button{width:100%;padding-inline:12px}
+ .core .co-main .actions{align-items:stretch}
+ .core .co-main .actions .text-link{align-self:flex-start}
+ .core .co-main .co-box{padding:22px}
+ .core-cross{gap:0;flex-direction:column;padding:17px 12px 8px}
+ .core .co-main .co-hero{padding-top:26px}
+ .core .co-main .co-photo img{max-height:265px}
+ .core .co-main .co-box h3{font-size:1.35rem}
+ .core .co-main .closing{margin-bottom:18px}
+}
+@media(max-width:360px){.core .co-strip .wrap,.core .co-strip a{font-size:.69rem}.core .co-strip .wrap{gap:6px}}
