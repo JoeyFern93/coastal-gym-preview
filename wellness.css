@@ -25,45 +25,19 @@
 .well-head h2,.well-end h2{font-size:clamp(1.7rem,2.8vw,2.75rem);margin:0}
 .book-wrap{border-top:1px solid #bccfcd;padding-top:30px;margin-bottom:52px}
 .well-muted{font-size:.88rem;color:#48626a;line-height:1.55;margin:10px 0 22px}
-.well-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,34%);gap:38px;align-items:start}
-.well-body aside{grid-area:1/2;min-width:0}
-.well-list{grid-area:1/1}
-.well-align,.well-side,.well-empty{border-radius:18px;background:var(--foam);border:1px solid #c1d9d6}
-.well-align summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer;padding:22px}
-.well-align summary::-webkit-details-marker{display:none}
-.well-align summary:after{content:'+';font-weight:800;font-size:1.55rem;color:var(--sea)}
-.well-align[open] summary:after{content:'−'}
-.well-align summary strong{display:block;font-size:1.14rem;letter-spacing:-.03em}
-.well-align summary small{font-size:.86rem;color:#3c626c;display:block}
-.well-select{padding:0 22px 22px}
-.well-select .co-field{margin-bottom:13px}
-.well-select .co-field select{font-size:.93rem;text-overflow:ellipsis}
-.gym-buffer{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:650;font-size:.88rem;line-height:1.45;padding:5px 0 15px}
-.gym-buffer input{margin:1px 0 0;flex:0 0 20px;width:20px;height:20px;accent-color:var(--sea)}
-.well-select .well-muted{margin-bottom:0;font-size:.81rem}
-.well-selection{padding:14px 15px;background:#fff;border-radius:12px;line-height:1.55;font-size:.9rem}
-.well-selection p{margin:7px 0 0}
-.well-side{margin-top:20px;padding:25px;background:transparent;font-size:.92rem}
-.well-side h3{margin:0 0 13px}
 .well-filters{gap:8px;margin-bottom:18px}
-.well-filters[hidden],.well-select [hidden]{display:none}
 .well-filters button{background:transparent;border:1px solid #a4bfc0;min-height:44px;padding:9px 19px;border-radius:30px;font-size:.9rem;font-weight:800;color:var(--ink)}
 .well-filters button[aria-pressed=true],.well-filters button:hover{color:#fff;background:var(--navy);border-color:var(--navy)}
 .well-day{background:white;border:1px solid #cfdfdd;border-radius:17px;margin-bottom:17px;overflow:hidden}
 .well-day h3{font-size:1.08rem;letter-spacing:-.015em;background:#e4f1ef;padding:15px 23px;margin:0}
 .well-session{padding:14px 23px;flex-wrap:nowrap;gap:14px}
 .well-session+.well-session{border-top:1px solid #dce7e6}
-.well-session>div{min-width:0}
 .well-session strong{font-size:1.19rem;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 .well-session .button{min-height:44px;flex:none;min-width:105px;padding:9px 18px}
-.well-session small{display:block;font-weight:800;font-size:.8rem;line-height:1.5;margin-top:5px}
-.well-ok{color:#16614c}.well-tight{color:#884506}
-.well-empty{padding:24px}.well-source{margin-bottom:9px}
 .well-end{background:var(--navy);border-radius:20px;color:white;padding:34px 40px;margin-bottom:54px}
-.well-end .button{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 .well-end .eyebrow{color:#a3deda;margin-bottom:8px}.well-end p:last-child{margin:12px 0 0}
 @media(max-width:920px){
-.well-body{gap:20px}.well-session{padding:14px 16px}.well-top{grid-template-columns:1.5fr 1fr;gap:22px}
+.well-session{padding:14px 16px}.well-top{grid-template-columns:1.5fr 1fr;gap:22px}
 .well-top .well-actions{gap:10px}.well-appointment{font-size:.85rem}.well-session .button{min-width:85px}
 }
 @media(max-width:760px){
@@ -71,14 +45,42 @@
 .well-top h1{font-size:clamp(2.15rem,9.1vw,3.5rem);max-width:16ch;margin-bottom:11px}
 .well-top p:not(.eyebrow){font-size:.89rem;line-height:1.52;margin-bottom:16px}
 .well-top .well-actions .button{width:100%;font-size:.96rem;min-height:50px}.well-top #dates-jump{display:none}
-.well-body{display:flex;flex-direction:column;gap:16px}.well-body aside,.well-list{width:100%}
 .well-head{gap:8px}.well-head a{font-size:.81rem}.well-muted{font-size:.84rem;margin:8px 0 13px}
 .book-wrap{padding-top:20px;margin-bottom:26px}
-.well-align summary{padding:14px 16px}.well-select{padding:0 15px 14px}.well-select .co-field select{font-size:1rem}
-.well-align summary strong{font-size:1rem}.well-align summary small{font-size:.8rem}.well-side{display:none}
 .well-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .well-filters button{font-size:.8rem;padding:9px 3px}.well-day h3{padding:13px 15px;font-size:1.02rem}
 .well-session{padding:12px 14px;gap:10px}.well-session strong{font-size:1rem}.well-session .button{min-width:78px;min-height:44px}
-.well-session small{font-size:.76rem}.well-end{padding:23px;margin-bottom:32px}.well-end p:last-child{font-size:.9rem}
 }
 @media(max-width:365px){.well-session{padding-inline:10px}.well-session strong{font-size:.93rem}.well-session .button{min-width:70px;padding-inline:11px}.well-filters button{font-size:.77rem}.well-top .well-actions .button{font-size:.87rem}}
+
+.pilates-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pilates-days .well-day{margin:0}
+.well-source{margin-bottom:8px}
+.well-actions .well-book{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 22px;line-height:1.3;min-height:62px}
+.well-book small{font-weight:600;font-size:.88rem;letter-spacing:0}
+.well-book span{font-size:1.02rem}
+.well-session .button{white-space:nowrap;padding:10px 13px;font-size:.92rem;line-height:1.25}
+.visit-days .well-session .button{font-size:.85rem;padding-inline:10px}
+@media(max-width:760px){
+  .well-top{padding-block:20px 14px}
+  .well-actions{margin-bottom:5px}
+  .well-actions .well-book{width:100%}
+  .well-session .button{font-size:.86rem;padding-inline:12px;min-height:46px}
+  .pilates-days{grid-template-columns:1fr;gap:14px}
+  .well-head{gap:5px}.well-head h2{font-size:1.48rem}
+  .well-head a{font-size:.78rem;min-height:38px;display:flex;align-items:center}
+  .book-wrap{padding-top:14px}
+  .well-session strong{font-size:1rem}
+}
+@media(max-width:400px){
+  .visit-days .well-session{flex-direction:column;align-items:stretch;gap:9px}
+  .visit-days .well-session .button{width:100%}
+  .well-session .button{font-size:.81rem;padding-inline:9px}
+  .well-session{gap:6px;padding-inline:11px}
+  .well-session strong{font-size:.93rem}
+}
+@media(max-width:345px){
+  .well-session{flex-direction:column;align-items:stretch;gap:7px}
+  .well-session .button{width:100%}
+}
+.visit-address{display:block;margin-top:2px}

@@ -44,18 +44,25 @@
   const time=s=>clock(s.start)+'–'+clock(s.end)+' PM';
   function addToClass(card,row,wantedDay){
     if(!row.days?.length||row.placement||row.end-row.start<45)return;
-    const available=future().filter(s=>(!wantedDay||s.day===wantedDay)&&match(row,s));
+    const available=future().filter(s=>(!wantedDay||s.day===wantedDay)&&match(row,s)?.comfortable);
     if(!available.length)return;
-    const first=available.find(s=>match(row,s).comfortable)||available[0];
+    const first=available[0];
     const fit=match(row,first);
     const details=document.createElement('details');details.className='gym-fit';
-    const summary=document.createElement('summary');summary.textContent='Pilates during class · '+time(first);details.append(summary);
+    const summary=document.createElement('summary');summary.textContent='For parents · Pilates during this class';details.append(summary);
     const copy=document.createElement('p');
-    copy.textContent=label(first,true)+' upstairs. '+(fit.comfortable?fit.before+' min after drop-off and '+fit.after+' min before pickup.':'Tight timing. Check drop-off and pickup before booking.');details.append(copy);
+    copy.textContent='Adult Mat Pilates · '+label(first,true)+' · '+time(first)+'. Upstairs, '+fit.before+' min after drop-off and '+fit.after+' min before pickup.';details.append(copy);
     const book=document.createElement('a');book.href=first.url;book.target='_blank';book.rel='noopener noreferrer';
     book.textContent='Book Pilates for '+label(first)+' ↗';book.className='gym-pilates-now';details.append(book);
-    const more=document.createElement('a');more.href='wellness.html?slot='+encodeURIComponent(row.id)+'&day='+first.day+'#sessions';
-    more.textContent='See other matching dates';details.append(more);
+    if(available.length>1){
+      const more=document.createElement('details'),heading=document.createElement('summary');
+      heading.textContent='Other Pilates dates during class';more.append(heading);
+      for(const s of available.slice(1)){
+        const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';
+        a.textContent='Book Pilates · '+label(s)+' · '+time(s)+' ↗';more.append(a);
+      }
+      details.append(more);
+    }
     const note=document.createElement('small');note.textContent='Separate bookings. Confirm gymnastics attendance and supervision first.';details.append(note);
     card.append(details);
   }
