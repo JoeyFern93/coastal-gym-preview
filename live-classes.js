@@ -337,7 +337,7 @@
           other.sort((a,b)=>Number(b.days.includes(wantedDay||row.days[0]))-Number(a.days.includes(wantedDay||row.days[0])) || Math.abs(a.start-row.start)-Math.abs(b.start-row.start));
           if(other.length){const alt=other[0],a=node('a','Also open · '+alt.dayLabel+' '+alt.time.split(' – ')[0],'nearby-time');a.href='classschedules.html?program='+encodeURIComponent(keyFor(row))+'&day='+alt.days[0]+'&slot='+encodeURIComponent(alt.id);card.append(a);}
         }
-        if(!row.placement&&keyFor(row)!=='coastal-cruisers'&&row.end-row.start>=45){const a=node('a','Check Pilates overlap','fit-link');a.href='wellness.html?start='+row.start+'&end='+row.end+'&day='+row.days[0]+'#overlap';card.append(a);}
+        window.CoastalPilates?.addToClass(card,row,wantedDay);
         fragment.append(card);
       }
       grid.append(fragment);

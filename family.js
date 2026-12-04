@@ -4,7 +4,7 @@ const {$,page,root,q,esc,read,write,iso,today,at,btn,out,select,hero,desk,email,
 const es=page==='es',t=(en,sp)=>es?sp:en;
 const details=(h,p)=>`<details class="answer"><summary>${h}</summary><p>${p}</p></details>`;
 const field=(id,label,type='time',value='',attr='')=>`<label class="co-field">${label}<input type="${type}" id="${id}" value="${value}" ${attr} required></label>`;
-const timeVal=s=>s.split(':').reduce((a,b)=>a*60+Number(b),0),clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+
 const workdays=[['','Any day'],...days];
 if(page==='finder'||es){
  const dg=es?[['','Cualquier día'],...days.map(([id],i)=>[id,['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][i]])]:workdays;
@@ -46,16 +46,6 @@ if(page==='visit'){
  <section class="wrap co-space"><h2>Before the first class</h2>${details('When does tuition start?','Online enrollment starts immediately. Check the listed tuition, any registration fee and the prorated first month with the desk. Call first for a later start.')+details('Which level should I choose?','Start with the class quiz. For Levels 2 and 3, call to arrange a coach evaluation before enrollment.')+details('What if we miss a class?','Plan around your weekly time. Coastal does not offer makeup classes. Review closures before choosing a day.')}<div class="actions">${btn('finder.html','Take the quiz')}${btn('classschedules.html#registration-policies','Registration policies',true)}</div></section>`;
  const refresh=()=>{$('#progress').textContent=checks.size+' of '+tasks.length+' ready · this device';write('checks',[...checks])};
  document.querySelectorAll('.checkline input').forEach(c=>c.onchange=()=>{c.checked?checks.add(+c.value):checks.delete(+c.value);refresh()});$('#reset-list').onclick=()=>{checks.clear();document.querySelectorAll('.checkline input').forEach(c=>c.checked=false);refresh()};refresh();
-}
-if(page==='wellness'){
- const zen='https://app.zenamu.com/coastal-adult-wellness-center';
- const valid=(k,d)=>q.has(k)&&/^\d{1,4}$/.test(q.get(k))&&+q.get(k)<1440?+q.get(k):d;
- const start=valid('start',960),end=valid('end',1040);
- root.innerHTML=hero('Adult Wellness · Vista','Make time <span>for yourself.</span>','Join Golden Hour Mat Pilates upstairs while your gymnast practices, or plan a separate visit for a one-on-one consultation.','studio',out(zen,'Live Zenamu schedule')+btn('#overlap','Compare times',true),'Upstairs at Coastal')+
- `<section class="wrap co-two co-space"><div class="co-box"><p class="eyebrow">45 minutes · All levels</p><h2>Golden Hour Mat Pilates</h2><p>Work on control and strength through low-impact movement on the mat. Review the class listing for what to bring.</p>${out('https://app.zenamu.com/goldenhourpilates','View Pilates classes')}</div><div class="co-box soft"><p class="eyebrow">By appointment</p><h2>Wellness consultations</h2><p>Choose a provider and confirm the appointment location in Zenamu. Adult appointments are booked separately from your child’s class.</p>${out(zen+'/appointments','View appointments')}</div></section>
- <section class="wrap co-box co-space" id="overlap"><p class="eyebrow">Plan both visits</p><h2>Does Pilates fit during practice?</h2><p>Choose a class in Zenamu and enter its start time for the same day. ${days.some(x=>x[0]===q.get('day'))?'Your '+days.find(x=>x[0]===q.get('day'))[1]+' gymnastics time is filled in.':'The times below are examples.'} Allow five minutes each way for check-in and pickup.</p>
- <div class="form-grid">${field('start','Gymnastics starts','time',clock(start))}${field('end','Gymnastics ends','time',clock(end))}${field('pilates','Pilates starts','time',clock(Math.min(1380,start+10)))}</div><label class="checkline"><input type="checkbox" id="participate">I need to participate or stay with my gymnast.</label><div id="fit" aria-live="polite" class="demo-line"></div><div class="actions">${btn('classschedules.html','Check gym schedule',true)}${out(zen,'Check live availability')}</div></section>`;
- const fit=()=>{let [a,b,c]=['start','end','pilates'].map(id=>$('#'+id).value?timeVal($('#'+id).value):NaN);$('#fit').textContent=$('#participate').checked?'Choose a separate visit. Parent & Me requires an adult on the floor.':!Number.isFinite(a+b+c)||b<=a||c+45>=1440?'Check the start and end times for the same day.':c>=a+5&&c+45<=b-5?`This fits from ${at(c)} to ${at(c+45)}. You have ${b-c-45} minutes before pickup. Confirm supervision and both bookings first.`:`This session ends at ${at(c+45)}. Try another time to leave room on both sides of practice.`};$('#overlap').oninput=fit;fit()
 }
 if(page==='parties'||page==='lessons'){
  const party=page==='parties';

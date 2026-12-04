@@ -77,10 +77,19 @@ async function inline(host,p,day,es=false,age=null){
  const all=api.filterRows((await listings()).filter(r=>api.keyFor(r)===p&&(age===null||((r.minMonths===null||age*12+11>=r.minMonths)&&(r.maxMonths===null||age*12<=r.maxMonths)))));
  if(!host.isConnected)return;
  const rows=api.filterRows(all,{day});const shown=rows.length?rows:all;
- const open=r=>r.registration&&!r.registration.waitlist&&r.openings>0;
- const line=r=>{const status=r.placement?(es?'Evaluación':'Evaluation'):r.registration?.waitlist?(es?'Lista de espera':'Waitlist'):open(r)?r.openings+(es?(r.openings===1?' cupo':' cupos'):' open'):(es?'Consultar':'Check with desk');
- const when=es?['lunes','martes','miércoles','jueves','viernes','sábado'][days.findIndex(x=>x[0]===r.days[0])]||r.dayLabel:r.dayLabel;
- return `<a class="time-row" href="classschedules.html?program=${p}&amp;day=${r.days[0]}&amp;slot=${encodeURIComponent(r.id)}"><span>${esc(when)} · ${esc(r.time)}${es?'':'<small>'+esc(r.ages)+'</small>'}</span><b>${status} ↗</b></a>`};
+ const open=r=>!!(r.registration&&!r.registration.waitlist&&r.openings>0);
+ // Put immediately bookable classes first, retaining weekday/time order in each group.
+ shown.sort((a,b)=>Number(open(b))-Number(open(a)));
+ const line=r=>{
+   const when=es?['lunes','martes','miércoles','jueves','viernes','sábado'][days.findIndex(x=>x[0]===r.days[0])]||r.dayLabel:r.dayLabel;
+   const exact='classschedules.html?program='+encodeURIComponent(p)+'&day='+r.days[0]+'&slot='+encodeURIComponent(r.id);
+   const actionable=!r.placement&&(r.registration?.waitlist||open(r));
+   const cta=r.placement?(es?'Pedir evaluación':'Call for evaluation'):r.registration?.waitlist?(es?'Lista de espera':'Join waitlist'):open(r)?(es?'Inscribirse':'Register'):(es?'Ver opciones':'View options');
+   const status=open(r)?r.openings+(es?(r.openings===1?' cupo':' cupos'):' open'):r.placement?(es?'Evaluación':'Placement required'):r.registration?.waitlist?(es?'Lista de espera':'Waitlist'):r.openings===0?(es?'Completa':'Full'):(es?'Consultar':'Check with desk');
+   const href=actionable?r.registration.url:r.placement?desk:exact;
+   const details=es?status:esc(r.ages)+' · '+status;
+   return '<div class="time-row quick-choice" data-class-id="'+esc(r.id)+'"><a class="quick-facts" href="'+esc(exact)+'">'+esc(when)+' · '+esc(r.time)+'<small>'+details+'</small></a><a class="book-inline '+(actionable&&!r.registration.waitlist?'ready':'')+'" href="'+esc(href)+'" '+(actionable?'target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+esc(cta+' · '+r.name+' · '+when+' '+r.time+(actionable?' · Jackrabbit':''))+'">'+cta+(actionable?' ↗':'')+'</a></div>'
+ };
  host.innerHTML=(!rows.length&&day?(es?'Sin clases ese día. Otros días disponibles.':'No listings that day. Here are other days.'):'')+shown.map(line).join('')+(!shown.length?(es?'Consulta con recepción.':'No confirmed times for this selection. Check with the front desk.'):'');
  if(day&&rows.length&&!rows.some(open)&&all.some(open))host.insertAdjacentHTML('beforeend','<strong>'+(es?'Otro día con cupo':'Open on another day')+'</strong>'+line(all.find(open)));
  }catch{host.innerHTML=`<p>${es?'No se pudo verificar la disponibilidad.':'Couldn’t confirm openings.'} <a href="${route}">${es?'Ver horario':'Try the schedule'}</a></p>`}

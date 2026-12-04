@@ -25,3 +25,9 @@ The class cards use Jackrabbit’s public feed. If it fails, the page offers dir
 The original public Jackrabbit class feed and links to Jackrabbit and Zenamu are real. No administrative accounts, private reports, registration data, payments or tracking scripts are part of this preview. The event list and athlete profiles are fictional. Do not rely on demo dates. Saved items, the visit checklist, sample time requests and the local announcement use this browser only. No event or inquiry form submits to a service. The public demo is not an access-controlled staff tool.
 
 For a Wix implementation, use one programs collection for descriptions, one events collection for dates and notices, and a separate approved athlete collection for opt-in profiles. Confirm the provider handoffs, permissions and mobile layouts in the target editor before launch. Keep all real demand reporting in a restricted staff area. No changes to a live site are part of this repository.
+
+## Adult Wellness and direct enrollment
+
+The Pilates dates in pilates.js were verified against the public Zenamu class calendar on December 4, 2026, through January 7, 2027. Each link opens the corresponding public session. Update these entries from confirmed dates only. Past sessions expire automatically in Pacific time. The full studio calendar remains available when these links run out. Zenamu owns final availability and booking. No seat count is copied.
+
+Gymnastics times come from the public Jackrabbit listings. The comparison checks a normal weekly schedule, not private attendance or gym closures. It requires full overlap, flags less than five minutes on either side, and excludes parent-participation classes. Enrollment and Pilates are separate. Programs and the class quiz can open a validated class registration link without an intermediate trip to Schedule.
