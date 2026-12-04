@@ -30,4 +30,6 @@ For a Wix implementation, use one programs collection for descriptions, one even
 
 The Pilates dates in pilates.js were verified against the public Zenamu class calendar on December 4, 2026, through January 7, 2027. Each link opens the corresponding public session. Update these entries from confirmed dates only. Past sessions expire automatically in Pacific time. The full studio calendar remains available when these links run out. Zenamu owns final availability and booking. No seat count is copied.
 
+The separate Consultations view uses the 12 public one-hour Consultation and Treatment listings from Coastal Adult Wellness Center on December 16, 23 and 30. The provider handles all appointment details. Only published dates and event links are used, and these visits never enter the gymnastics matching flow.
+
 Gymnastics times come from the public Jackrabbit listings. The comparison checks a normal weekly schedule, not private attendance or gym closures. It requires full overlap, flags less than five minutes on either side, and excludes parent-participation classes. Enrollment and Pilates are separate. Programs and the class quiz can open a validated class registration link without an intermediate trip to Schedule.

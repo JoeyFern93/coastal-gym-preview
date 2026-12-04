@@ -17,12 +17,20 @@
   const sessions=dates.flatMap(([date,...ids])=>ids.map((id,i)=>({
     date, day:weekday[new Date(date+'T12:00:00Z').getUTCDay()],start:960+60*i,end:1005+60*i,url:'https://app.zenamu.com/events/'+id
   })));
+  const consultations=[
+    ['2026-12-16','aaf5e8ced1abb26090890234081cb78a','078ae7fa53ab6e163f34362fa55f1886','f9e41aec649a1f4ed07b203d40e89941','e93695b1792aafb1f8fab82eee53a2af'],
+    ['2026-12-23','f87f78bb82d13c9190ad57f551d94f6e','a690f9ebd5041a13a9b619130b26f206','1614f7897be90aa09460d214a7d84aed','df77e65ea6c6fc39dcf8831dd888b728'],
+    ['2026-12-30','c1d69755360d26cbf576c59c962a5de5','7f9dc4a8bb1fe4d45f7ea8e4230b2be1','91a033d226837ac4ee5d4aa08b94249c','5d18c3bb658d2b59d820385af11797fc']
+  ].flatMap(([date,...ids])=>ids.map((id,i)=>({
+    date,day:'wed',start:960+i*60,end:1020+i*60,url:'https://app.zenamu.com/events/'+id
+  })));
   const pacific=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
-  function future(now=new Date()){
+  function upcoming(rows,now=new Date()){
     const f=Object.fromEntries(pacific.formatToParts(now).map(x=>[x.type,x.value]));
     const date=f.year+'-'+f.month+'-'+f.day;
-    return sessions.filter(s=>s.date>date||(s.date===date&&s.start>Number(f.hour)*60+Number(f.minute)));
+    return rows.filter(s=>s.date>date||(s.date===date&&s.start>Number(f.hour)*60+Number(f.minute)));
   }
+  const future=now=>upcoming(sessions,now),visits=now=>upcoming(consultations,now);
   function match(r,s){
     if(!r||!Number.isFinite(r.start)||!Number.isFinite(r.end)||!r.days.includes(s.day)||/coastal cruisers|parent\s*(?:&|and)\s*me/i.test(r.name))return null;
     const before=s.start-r.start,after=r.end-s.end;
@@ -32,7 +40,8 @@
   function label(s,long=false){
     return new Date(s.date+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:long?'long':'short',month:long?'long':'short',day:'numeric'});
   }
-  const time=s=>s.start===960?'4:00–4:45 PM':'5:00–5:45 PM';
+  const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0');
+  const time=s=>clock(s.start)+'–'+clock(s.end)+' PM';
   function addToClass(card,row,wantedDay){
     if(!row.days?.length||row.placement||row.end-row.start<45)return;
     const available=future().filter(s=>(!wantedDay||s.day===wantedDay)&&match(row,s));
@@ -50,7 +59,7 @@
     const note=document.createElement('small');note.textContent='Separate bookings. Confirm gymnastics attendance and supervision first.';details.append(note);
     card.append(details);
   }
-  const data={studio,future,label,match,time,addToClass};
+  const data={studio,future,visits,label,match,time,addToClass};
   if(typeof module==='object'&&module.exports)module.exports=data;
   else root.CoastalPilates=data;
 })(typeof window==='undefined'?{}:window);

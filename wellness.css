@@ -1,4 +1,19 @@
 /* The first bookable session stays close to the heading at phone sizes. */
+.wellness-types{display:flex;gap:5px;padding-top:19px}
+.wellness-types a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 20px;border-radius:30px;color:var(--ink);border:1px solid #a4bfc0;font-weight:800;text-decoration:none;font-size:.94rem}
+.wellness-types a[aria-current],.wellness-types a:hover{color:white;background:var(--navy);border-color:var(--navy)}
+.visit-intro{padding-block:32px 28px}
+.visit-intro h1{font-size:clamp(2.15rem,4.2vw,4.3rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.visit-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.visit-days .well-day{margin-bottom:0}
+.visit-days .well-session{padding:12px 15px;gap:6px}
+.visit-days .well-session strong{font-size:1.04rem}
+.visit-days .well-session .button{min-width:80px}
+@media(max-width:760px){
+  .wellness-types{padding-top:15px;gap:6px}.wellness-types a{flex:1;padding-inline:5px;font-size:.88rem}
+  .visit-intro{padding-block:21px}.visit-intro p:not(.eyebrow){font-size:.9rem}
+  .visit-intro .button{width:100%;font-size:.94rem;min-height:50px}.visit-intro .text-link{display:none}
+}
 .well-top{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%;padding:34px 0 40px}
 .well-top h1{font-size:clamp(2.5rem,4.2vw,4.3rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 16px;text-wrap:balance}
 .well-top .eyebrow{margin-bottom:14px}

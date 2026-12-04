@@ -2,18 +2,50 @@
 (()=>{
   'use strict';
   const {$,esc,q,root,listings,programs,select,days,out}=window.CoastalDemo;
-  const {studio,match,label,time,future}=window.CoastalPilates;
+  const {studio,match,label,time,future,visits}=window.CoastalPilates;
   const api=window.CoastalClasses;
   const appointments='https://app.zenamu.com/coastal-adult-wellness-center/appointments';
+  const mainCalendar='https://app.zenamu.com/coastal-adult-wellness-center?tab=schedule';
+  const visitsPage=q.get('service')==='consultations'||location.hash==='#consultations';
+  const switcher=`<nav class="wrap wellness-types" aria-label="Adult Wellness services">
+    <a href="wellness.html" ${!visitsPage?'aria-current="page"':''}>Mat Pilates</a>
+    <a href="wellness.html?service=consultations" ${visitsPage?'aria-current="page"':''}>Consultations</a>
+  </nav>`;
+  const groupByDate=rows=>rows.reduce((groups,s)=>{(groups[s.date]||=[]).push(s);return groups},{});
+  if(visitsPage){
+    document.title='Wellness appointments | Coastal Gymnastics Academy · Preview';
+    root.innerHTML=switcher+`<section class="wrap visit-intro">
+      <p class="eyebrow">Adult Wellness · Vista</p>
+      <h1>Consultation <span>and Treatment</span></h1>
+      <p>NIKS Medical Spa · 60 minutes · 1281 Liberty Way, Suite B</p>
+      <div class="well-actions"></div>
+      <a class="well-appointment" href="${appointments}" target="_blank" rel="noopener noreferrer">Browse other appointment options ↗</a>
+    </section>
+    <section class="wrap book-wrap" id="sessions">
+      <div class="well-head"><h2>Choose a time</h2><a href="${mainCalendar}" target="_blank" rel="noopener noreferrer">Live Zenamu calendar ↗</a></div>
+      <p class="well-muted">All times Pacific. Select a time to review the service and confirm availability with the provider in Zenamu.</p>
+      <div class="visit-days" id="sessions-list" aria-live="polite"></div>
+      <p class="well-muted well-source">Times checked December 4, 2026. Check Zenamu for changes and additional dates.</p>
+    </section>`;
+    function showVisits(){
+      const rows=visits(),first=rows[0];
+      $('.well-actions').innerHTML=first?out(first.url,'Book '+label(first)+' · '+time(first))+'<a class="text-link" href="#sessions">All times ↓</a>':out(mainCalendar,'Open the live schedule');
+      $('#sessions-list').innerHTML=first?sessionList(rows,true):'<p>Check the live calendar for new appointments.</p>';
+    }
+    showVisits();
+    addEventListener('pageshow',showVisits);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)showVisits()});
+    return;
+  }
   const slot=q.get('slot'),oldSlot=!slot&&q.has('start')&&q.has('end')&&q.has('day');
   let options=[],selected=null,filter='',loading=true;
   const listingDays=[['','All dates'],['tue','Tuesdays'],['thu','Thursdays']];
-  root.innerHTML=`
+  root.innerHTML=switcher+`
   <section class="wrap well-top">
     <div><p class="eyebrow">Adult Wellness · Vista</p><h1>Golden Hour <span>Mat Pilates</span></h1>
       <p>45 minutes · All levels · Upstairs at Coastal</p>
       <div class="well-actions"></div>
-      <a class="well-appointment" target="_blank" rel="noopener noreferrer" href="${appointments}">Book a wellness appointment instead ↗</a>
+      <a class="well-appointment" href="wellness.html?service=consultations">See Wednesday appointment times ↗</a>
     </div>
     <img src="studio.webp" alt="Mats set out in the upstairs Pilates studio at Coastal" width="1206" height="2117" fetchpriority="high">
   </section>
@@ -41,20 +73,19 @@
       </div>
     </div>
   </section>
-  <section class="wrap well-end" id="consultations"><div><p class="eyebrow">One-on-one visits</p><h2>Wellness appointments</h2><p>Choose a service and an available time. Check the location in your appointment listing.</p></div>${out(appointments,'Choose an appointment')}</section>`;
+  <section class="wrap well-end"><div><p class="eyebrow">One-on-one visits</p><h2>Wellness appointments</h2><p>See appointment times with NIKS Medical Spa.</p></div><a class="button" href="wellness.html?service=consultations">Choose an appointment ↗</a></section>`;
   const attend=r=>r.name+' · '+r.dayLabel+' · '+r.time;
   const inProgram=(r,p)=>!p||api.keyFor(r)===p;
   const fits=(r,s)=>{const fit=match(r,s);return fit&&(!$('#gym-buffer')?.checked||fit.comfortable)};
   const matches=r=>future().filter(s=>fits(r,s));
-  const groupByDate=rows=>rows.reduce((groups,s)=>{(groups[s.date]||=[]).push(s);return groups},{});
   const range=n=>n===0?'no gap':n+' min';
-  function sessionList(rows){
+  function sessionList(rows,visit=false){
     return Object.values(groupByDate(rows)).map(list=>`<article class="well-day">
       <h3>${label(list[0],true)}</h3>
       ${list.map(s=>{
-        const fit=selected&&match(selected,s);
+        const fit=!visit&&selected&&match(selected,s);
         const hint=fit?`<small class="${fit.comfortable?'well-ok':'well-tight'}">${fit.comfortable?'Fits practice':'Tight timing'} · ${range(fit.before)} after drop-off · ${range(fit.after)} before pickup</small>`:'';
-        return `<div class="well-session"><div><strong>${time(s)}</strong>${hint}</div><a class="button" href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="Book Pilates, ${label(s,true)}, ${time(s)} in Zenamu">Book ↗</a></div>`;
+        return `<div class="well-session"><div><strong>${time(s)}</strong>${hint}</div><a class="button" href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="Book ${visit?'Consultation and Treatment':'Pilates'}, ${label(s,true)}, ${time(s)} in Zenamu">Book ↗</a></div>`;
       }).join('')}</article>`).join('');
   }
   function render(){
