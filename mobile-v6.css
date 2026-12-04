@@ -1,0 +1,170 @@
+/* Mobile enrollment layer. The complete v5 draft and feedback targets remain available. */
+.enrollment-mobile { font-size:16px; }
+.enrollment-mobile h1 { text-wrap:balance; }
+.enrollment-mobile :where(button,a,summary,input,select):focus-visible { outline:3px solid #864272; outline-offset:4px; }
+.enrollment-mobile .page-title-row { align-items:start; gap:32px; }
+.enrollment-mobile .page-title-row h1 { font-size:clamp(2rem,4vw,3.6rem); }
+.enrollment-mobile .finder-bar { margin-bottom:16px; }
+.enrollment-mobile .filter-group { flex-wrap:wrap; }
+.enrollment-mobile .chip { min-height:44px; padding:10px 14px; }
+.enrollment-mobile .search-box input { font-size:16px; min-height:48px; }
+.mobile-instruction { color:var(--muted); margin:0 0 10px; font-size:.9rem; }
+.program-expander { height:100%; border-radius:inherit; }
+.program-expander>summary { display:flex; align-items:center; gap:16px; padding:20px; cursor:pointer; list-style:none; border-radius:inherit; }
+.program-expander>summary::-webkit-details-marker { display:none; }
+.program-expander>summary>img { width:84px; height:96px; flex:0 0 84px; object-fit:cover; border-radius:12px; }
+.program-summary-text { min-width:0; flex:1; }
+.program-summary-text .pill { max-width:100%; font-size:.65rem; padding:4px 7px; }
+.program-summary-text h2 { font-size:1.35rem; line-height:1.2; margin:9px 0 0; }
+.expand-mark { display:grid; place-items:center; width:28px; height:28px; flex:0 0 28px; border:1px solid var(--line); border-radius:50%; color:var(--teal); font-size:1.25rem; }
+.program-expander[open] .expand-mark { transform:rotate(45deg); }
+.enrollment-mobile .program-card .card-body { padding:0 20px 22px; }
+.enrollment-mobile .program-card .program-kind { margin-bottom:14px; padding-top:0; }
+.enrollment-mobile .program-card .program-desc { min-height:0; font-size:.95rem; line-height:1.65; }
+.enrollment-mobile .program-facts { font-size:.85rem; line-height:1.6; }
+.enrollment-mobile .program-card .button { gap:8px; font-size:.82rem; padding:12px 14px; width:100%; }
+.enrollment-mobile .compare-label { padding:12px 0 0; font-size:.84rem; min-height:44px; }
+.enrollment-mobile .compare-check { width:20px; height:20px; }
+.enrollment-mobile .schedule-header { padding:32px 0 25px; }
+.enrollment-mobile .schedule-header h1 { font-size:clamp(2.1rem,4vw,3.6rem); max-width:23ch; margin-bottom:16px; }
+.enrollment-mobile .schedule-header .lede { max-width:65ch; }
+.enrollment-mobile .schedule-steps { margin-top:20px; }
+.enrollment-mobile .schedule-layout { display:flex; flex-direction:column; gap:20px; padding-top:24px; }
+.enrollment-mobile .schedule-side { position:static; display:block; width:100%; padding:0; border-radius:14px; }
+.program-guide>summary { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px 22px; font-weight:800; cursor:pointer; list-style:none; }
+.program-guide>summary::-webkit-details-marker { display:none; }
+.program-guide>summary::after { content:'+'; font-size:1.3rem; color:var(--teal); }
+.program-guide[open]>summary::after { content:'−'; }
+#guide-summary-choice { margin-left:auto; color:var(--teal); font-size:.8rem; font-weight:400; }
+.guide-content { padding:0 22px 22px; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.guide-content h2 { font-size:1.3rem; }
+.guide-content .program-at-glance { margin-top:0; }
+.guide-content .program-at-glance h3 { font-size:1.2rem; }
+.guide-content .program-at-glance p { margin-bottom:10px; }
+.enrollment-mobile .stage-heading { padding:22px 24px 14px; border-bottom:0; }
+.enrollment-mobile .stage-heading h2 { font-size:1.55rem; margin:0; }
+.enrollment-mobile .schedule-intro { padding:0 24px 20px; }
+.enrollment-mobile .schedule-intro .eyebrow { margin-bottom:10px; font-size:.67rem; }
+.enrollment-mobile .schedule-intro h3 { font-size:1.25rem; margin-bottom:12px; }
+.enrollment-mobile .schedule-intro p { margin-bottom:14px; font-size:.92rem; }
+.enrollment-mobile .schedule-meta { margin:14px 0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.enrollment-mobile .schedule-meta div { padding:12px; font-size:.8rem; line-height:1.45; }
+.enrollment-mobile .schedule-meta strong { font-size:.62rem; margin-bottom:5px; }
+.enrollment-mobile .schedule-notice { margin-top:14px; padding-left:12px; border-left:3px solid var(--cyan); font-size:.8rem!important; }
+.enrollment-mobile .urgent-note { margin-top:20px; padding:18px 22px; }
+.enrollment-mobile .policy-area { margin-top:36px; }
+.enrollment-mobile .policy-grid { display:flex; flex-direction:column; gap:10px; }
+.enrollment-mobile .policy-card { padding:0; border-radius:12px; }
+.policy-card summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; padding:20px 22px; }
+.policy-card summary::-webkit-details-marker { display:none; }
+.policy-card summary::after { content:'+'; color:var(--teal); font-size:1.25rem; }
+.policy-card[open] summary::after { content:'−'; }
+.policy-card summary h3 { margin:0; font-size:1rem; line-height:1.4; }
+.policy-card>p { padding:0 22px 20px; margin:0; font-size:.9rem; }
+.enrollment-mobile .mobile-action .button { min-height:46px; }
+.enrollment-mobile :where(article,section,aside,div,details) { min-width:0; }
+.enrollment-mobile [hidden] { display:none!important; }
+@media (max-width:760px) {
+  .enrollment-mobile .wrap { width:calc(100% - 32px); }
+  .enrollment-mobile .header-inner { min-height:72px; }
+  .enrollment-mobile .brand { flex-basis:165px; max-width:165px; }
+  .enrollment-mobile .page-top { padding-top:24px; padding-bottom:18px; }
+  .enrollment-mobile .breadcrumbs { margin-bottom:16px; }
+  .enrollment-mobile .page-title-row { display:block; }
+  .enrollment-mobile .page-title-row h1 { font-size:clamp(1.95rem,7.4vw,2.75rem); margin-bottom:16px; }
+  .enrollment-mobile .page-title-row p { font-size:.95rem; line-height:1.65; }
+  .enrollment-mobile .eyebrow { margin-bottom:14px; font-size:.66rem; }
+  .enrollment-mobile .finder-bar { display:flex; flex-direction:column; gap:18px; padding:18px; border-radius:14px; }
+  .enrollment-mobile .filter-group { gap:7px; }
+  .enrollment-mobile .chip { font-size:.8rem; }
+  .enrollment-mobile .search-box { width:100%; max-width:none; }
+  .enrollment-mobile .program-grid { gap:12px; grid-template-columns:1fr; }
+  .enrollment-mobile .program-card { border-radius:14px; }
+  .program-expander>summary { padding:16px; gap:12px; }
+  .program-expander>summary>img { width:72px; height:86px; flex-basis:72px; border-radius:9px; }
+  .program-summary-text h2 { font-size:1.2rem; }
+  .expand-mark { flex-basis:25px; width:25px; height:25px; }
+  .enrollment-mobile .program-card .card-body { padding:0 18px 20px; }
+  .enrollment-mobile .program-card .program-desc { font-size:.92rem; }
+  .enrollment-mobile .results-line { font-size:.82rem; }
+  .enrollment-mobile .schedule-header { padding:24px 0 20px; }
+  .enrollment-mobile .schedule-header h1 { font-size:clamp(2rem,7.5vw,2.8rem); }
+  .enrollment-mobile .schedule-header .lede { font-size:.95rem; line-height:1.65; }
+  .enrollment-mobile .schedule-steps { display:none; }
+  .enrollment-mobile .schedule-layout { padding-top:20px; gap:20px; }
+  .guide-content { display:block; padding:0 18px 18px; }
+  .guide-content .program-at-glance { margin-top:18px; padding-top:18px; }
+  .program-guide>summary { font-size:.86rem; gap:10px; padding:16px 18px; }
+  #guide-summary-choice { font-size:.74rem; }
+  .enrollment-mobile .stage-heading { padding:20px 18px 14px; display:block; }
+  .enrollment-mobile .stage-heading h2 { font-size:1.4rem; margin-bottom:10px; }
+  .enrollment-mobile .schedule-intro { padding:0 18px 18px; }
+  .enrollment-mobile .schedule-meta { display:none; }
+  .enrollment-mobile .schedule-intro .button { width:100%; }
+  .enrollment-mobile .policy-area>h2 { font-size:1.8rem; }
+  .enrollment-mobile .section { padding-block:34px; }
+  .enrollment-mobile .footer-grid { grid-template-columns:1fr 1fr; }
+  .enrollment-mobile .footer-grid a { overflow-wrap:anywhere; }
+}
+@media (max-width:340px) {
+  .enrollment-mobile .wrap { width:calc(100% - 24px); }
+  .program-expander>summary { padding:14px; gap:9px; }
+  .program-expander>summary>img { width:60px; height:76px; flex-basis:60px; }
+  .program-summary-text h2 { font-size:1.08rem; }
+  .program-summary-text .pill { font-size:.61rem; }
+  .expand-mark { flex-basis:22px; width:22px; height:22px; }
+  .enrollment-mobile .chip { font-size:.74rem; padding-inline:11px; }
+  .enrollment-mobile .mobile-action { padding-inline:10px; gap:6px; }
+  .enrollment-mobile .mobile-action .button { font-size:.7rem; padding-inline:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .expand-mark { transition:none; } }
+
+/* Live class cards use only the current public feed, never a bundled class snapshot. */
+.live-class-finder { padding-top:28px; padding-bottom:26px; }
+.live-finder-heading { display:flex; justify-content:space-between; gap:20px; align-items:center; margin-bottom:18px; }
+.live-finder-heading .eyebrow { margin-bottom:12px; }
+.live-finder-heading h2 { font-size:clamp(1.8rem,3vw,2.6rem); margin:0; }
+.live-finder-heading .button { flex-shrink:0; }
+.live-enrollment-note { background:#fff5d9; border-left:4px solid #ae7a00; border-radius:0 10px 10px 0; padding:14px 18px; font-size:.88rem; color:#513a08; }
+.live-class-controls { display:grid; grid-template-columns:1fr 1.4fr 1.6fr auto; gap:14px; align-items:end; padding:20px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.live-class-controls label { display:flex; flex-direction:column; gap:7px; font-weight:800; font-size:.8rem; }
+.live-class-controls :where(select,input) { background:#fff; color:var(--ink); border:1px solid #a8bec2; border-radius:8px; min-height:48px; padding:10px 12px; font:inherit; font-size:16px; width:100%; }
+.live-class-controls button { min-height:48px; padding:10px 14px; font-size:.8rem; font-weight:700; border:1px solid #a8bec2; color:var(--ink); background:#f3f7f6; border-radius:8px; }
+.live-class-controls :disabled { opacity:.65; cursor:wait; }
+.live-class-summary { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-top:20px; }
+.live-class-summary p { margin:0; font-weight:800; }
+.live-class-summary a { font-size:.8rem; }
+.live-class-updated { font-size:.75rem; color:var(--muted); margin:10px 0 18px; }
+.live-class-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:stretch; }
+.live-class-card { display:flex; flex-direction:column; background:#fff; border:1px solid #cbdcdd; border-radius:14px; padding:20px; min-width:0; box-shadow:0 5px 18px #123c4906; }
+.live-class-card-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+.live-program-tag { font-size:.69rem; font-weight:800; color:#175667; background:#eaf6f6; border-radius:5px; padding:5px 8px; overflow-wrap:anywhere; }
+.live-availability { font-size:.68rem; font-weight:800; color:#21543a; padding:5px 8px; background:#e9f5ed; border-radius:5px; }
+.live-availability.is-waitlist { color:#5b4409; background:#fff0c7; }
+.live-class-card h3 { font-size:1.2rem; line-height:1.3; margin:18px 0 15px; overflow-wrap:anywhere; }
+.live-class-facts { display:flex; flex-direction:column; gap:10px; font-size:.85rem; margin:0 0 20px; }
+.live-class-facts>div { display:grid; grid-template-columns:52px minmax(0,1fr); gap:10px; }
+.live-class-facts dt { font-weight:800; color:#50666d; }
+.live-class-facts dd { margin:0; overflow-wrap:anywhere; }
+.live-class-action { margin-top:auto; font-size:.82rem; min-height:48px; padding-inline:12px; }
+.live-class-message { margin-top:16px; border:1px solid var(--line); border-radius:14px; padding:24px; background:#fff; }
+.live-class-message h3 { font-size:1.25rem; }
+.live-class-message p { font-size:.92rem; }
+@media (max-width:1000px) { .live-class-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.live-class-controls {grid-template-columns:1fr 1fr}.live-search-label {grid-column:1}.live-class-controls button {align-self:end} }
+@media (max-width:760px) {
+  .live-class-finder { padding-top:22px; }
+  .live-finder-heading { display:block; }
+  .live-finder-heading .button { margin-top:16px; width:100%; min-height:46px; }
+  .live-class-controls { padding:16px; gap:14px 12px; }
+  .live-search-label { grid-column:1/-1; }
+  .live-class-controls button { grid-column:1/-1; }
+  .live-class-summary { display:block; }
+  .live-class-summary p { font-size:.9rem; margin-bottom:12px; }
+  .live-class-summary a { font-size:.84rem; }
+  .live-class-grid { grid-template-columns:1fr; gap:12px; }
+  .live-class-card { padding:18px; }
+  .live-class-card h3 { font-size:1.2rem; }
+  .live-class-facts { font-size:.9rem; gap:10px; }
+  .live-class-facts>div { grid-template-columns:50px minmax(0,1fr); }
+  .live-enrollment-note { padding:14px; font-size:.84rem; }
+}
