@@ -15,7 +15,7 @@ const out=(url,label)=>`<a class="button" href="${esc(url)}" target="_blank" rel
 const select=(id,title,opts,val='')=>`<label class="co-field">${title}<select id="${id}">${opts.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
 const hero=(k,h,copy,img,actions='',tag='')=>`<section class="wrap co-hero"><div><p class="eyebrow">${k}</p><h1>${h}</h1><p class="lede">${copy}</p>${actions?' <div class="actions">'+actions+'</div>':''}</div><div class="co-photo"><img src="${typeof img==='number'?'assets/program-'+img:img}.webp" alt="" width="1042" height="622" fetchpriority="high">${tag?'<span>'+tag+'</span>':''}</div></section>`;
 const desk='tel:+17605990871',email='mailto:info@coastalgym.com',portal='https://app.jackrabbitclass.com/jr3.0/ParentPortal/Login?orgId=522598';
-const programs=[['coastal-cruisers','Coastal Cruisers'],['big-kahunas','Big Kahunas'],['radical-rollers','Radical Rollers'],['level-1','Level 1'],['levels-2-3','Levels 2 & 3'],['surfin-ninjas','Surfin Ninjas'],['tumbling','Tumbling']];
+const programs=[['coastal-cruisers','Coastal Cruisers'],['big-kahunas','Big Kahunas'],['radical-rollers','Radical Rollers'],['level-1','Level 1'],['levels-2-3','Levels 2 & 3'],['surfin-ninjas','Surfin Ninjas'],['tumbling','Tumbling'],["advanced-tumbling","Advanced Tumbling"],["acro","Acro"],["level-4","Level 4"]];
 const days=[['mon','Monday'],['tue','Tuesday'],['wed','Wednesday'],['thu','Thursday'],['fri','Friday'],['sat','Saturday']];
 const pName=k=>programs.find(x=>x[0]===k)?.[1]||'Class';
 const kinds={camp:'Camp',open:'Open Gym',clinic:'Skill clinic',night:'Kids Night In',show:'Showcase',closure:'Closure',team:'Team',notice:'Announcement'};
@@ -87,9 +87,9 @@ async function inline(host,p,day,es=false,age=null){
 }
 if(page==='programs'){
  const day=$('#program-day');
- for(const [id] of programs){const card=document.getElementById(id),b=$('.card-body a.button',card);if(!b||id==='levels-2-3')continue;
+ for(const [id] of programs){const card=document.getElementById(id),b=$('.card-body a.button',card);if(!b)continue;
  b.insertAdjacentHTML('beforebegin','<details class="peek"><summary>Times &amp; openings</summary><div class="peek-data" aria-live="polite"></div></details>');
- const d=$('.peek',card);const update=()=>{if(d.open){const slot=document.createElement('div');$('.peek-data',d).replaceChildren(slot);inline(slot,id,day.value)}}; d.ontoggle=update;day.addEventListener('change',update);$('#reset-filters')?.addEventListener('click',update)
+ const d=$('.peek',card);if(id==='levels-2-3')$('summary',d).textContent='Times for placed gymnasts';const update=()=>{if(d.open){const slot=document.createElement('div');$('.peek-data',d).replaceChildren(slot);inline(slot,id,day.value)}}; d.ontoggle=update;day.addEventListener('change',update);$('#reset-filters')?.addEventListener('click',update)
  }
 }
 window.CoastalDemo={$,root,q,page,esc,read,write,iso,date,today,fmt,at,btn,out,select,hero,desk,email,portal,programs,days,pName,kinds,events,upcoming,timing,ages,state,stamp,modal,download,share,demand,offer,inline,schedule,listings};

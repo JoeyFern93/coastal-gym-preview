@@ -108,7 +108,10 @@
     {id:'level-1', label:'Level 1', names:['Level 1']},
     {id:'levels-2-3', label:'Levels 2 & 3', names:['Level 2','Level 3']},
     {id:'surfin-ninjas', label:'Surfin Ninjas', names:['Surfin Ninjas']},
-    {id:'tumbling', label:'Tumbling', names:['Tumbling','Tumble/Cheer']}
+    {id:'tumbling', label:'Tumbling', names:['Tumbling','Tumble/Cheer']},
+    {"id":"advanced-tumbling","label":"Advanced Tumbling","names":["Advanced Tumbling"]},
+    {"id":"acro","label":"Acro","names":["Acro"]},
+    {"id":"level-4","label":"Level 4","names":["Level 4"]}
   ];
   const cleanName = value => value.trim().replace(/\s+/g,' ').toLowerCase();
   const byId = new Map(guides.map(guide => [guide.id, guide]));
@@ -221,6 +224,7 @@
       try { key = decodeURIComponent(url.hash.slice(1)); } catch (_) {}
       const queryKey = url.searchParams.get('program') || '';
       selected = byId.has(key) || key.startsWith('class:') ? key : byId.has(queryKey) || queryKey.startsWith('class:') ? queryKey : '';
+      if(selected.startsWith('class:')) selected=byName.get(cleanName(selected.slice(6)))||selected;
       wantedDay = DAY_KEYS.includes(url.searchParams.get('day')) ? url.searchParams.get('day') : '';
     }
     function writeRoute(keepAnchor=false) {
@@ -237,7 +241,7 @@
       get('family-choice').hidden = selected === 'levels-2-3';
       for (const link of doc.querySelectorAll('a[href^="programs.html"]')) {
         link.href = 'programs.html' + (wantedDay ? '?day='+wantedDay : '') +
-          (guide && link.closest('.breadcrumbs') ? '#'+selected : '');
+          (guide && link.closest('.breadcrumbs') ? '#'+selected : link.hash);
       }
       const extraName = rows.find(r=>keyFor(r)===selected)?.name || selected.slice(6);
       const label = guide?.label || extraName;
@@ -339,7 +343,8 @@
       grid.append(fragment);
       const targetId=new URL(location.href).searchParams.get('slot');
       if(firstLoad && targetId&&!prior){const el=[...grid.children].find(x=>x.dataset.classId===targetId);if(el){el.classList.add('chosen-slot');requestAnimationFrame(()=>el.scrollIntoView({block:'center'}));}}
-      window.CoastalDemo?.offer(grid,selected,wantedDay,filtered);
+      if(window.CoastalDemo) window.CoastalDemo.offer(grid,selected,wantedDay,filtered);
+      else addEventListener('DOMContentLoaded',()=>window.CoastalDemo?.offer(grid,selected,wantedDay,filtered),{once:true});
       empty.hidden=filtered.length!==0;
       allDays.hidden=!wantedDay;
       host.classList.toggle('one-day', Boolean(wantedDay));
