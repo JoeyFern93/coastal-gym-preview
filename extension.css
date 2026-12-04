@@ -26,3 +26,6 @@
 #family-return button { background:none; color:white; font:inherit; font-weight:bold; text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px; padding:8px; border:none; }
 #family-return button:focus-visible { outline:3px solid white; }
 .live-class-card.return-class { outline:2px solid #006173; outline-offset:2px; }
+
+/* Preserve the logo proportions when the footer scales below the original 339px width. */
+.site-footer .footer-brand { height:auto; object-fit:contain; }
