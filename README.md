@@ -2,7 +2,7 @@
 
 [Open the homepage](https://joeyfern93.github.io/coastal-gym-preview/) · [Programs](https://joeyfern93.github.io/coastal-gym-preview/programs.html) · [Schedule & Registration](https://joeyfern93.github.io/coastal-gym-preview/classschedules.html)
 
-This website preview runs on GitHub Pages from the root of the main branch. All three pages request no indexing. Anyone with the public URL can view the site.
+This website preview runs on GitHub Pages from the root of the main branch. All pages request no indexing. Anyone with the public URL can view the site.
 
 ## Review the enrollment flow
 
@@ -13,3 +13,15 @@ This website preview runs on GitHub Pages from the root of the main branch. All 
 5. Jackrabbit handles real registration, waitlisting and Parent Portal sign-in. Stop before entering family details or submitting anything. Close the new window or switch back to Coastal to keep your place.
 
 The class cards use Jackrabbit’s public feed. If it fails, the page offers direct daily listings with no cached openings. A desktop click requests a separate window. Phones and blocked popups use standard links. The site does not collect credentials or monitor the contents of Jackrabbit windows.
+
+
+## Family experience preview
+
+- [Camps and events](events.html) · [Calendar](calendar.html) · [Party planner](parties.html)
+- [Class quiz](finder.html) · [First visit](visit.html) · [Spanish guide](es.html) · [Lessons](lessons.html)
+- [Team](team.html) · [Coaching](coaches.html) · [Example profiles](athletes.html) · [Adult Wellness](wellness.html)
+- [Operations demonstration](operations.html) — fictional sections only. Try the filters, a sample preference and a front-desk notice. Review and approve an example, then revisit Home or Calendar in the same browser. Clear sample changes from the demo.
+
+The original public Jackrabbit class feed and links to Jackrabbit and Zenamu are real. No administrative accounts, private reports, registration data, payments or tracking scripts are part of this preview. The event list and athlete profiles are fictional. Do not rely on demo dates. Saved items, the visit checklist, sample time requests and the local announcement use this browser only. No event or inquiry form submits to a service. The public demo is not an access-controlled staff tool.
+
+For a Wix implementation, use one programs collection for descriptions, one events collection for dates and notices, and a separate approved athlete collection for opt-in profiles. Confirm the provider handoffs, permissions and mobile layouts in the target editor before launch. Keep all real demand reporting in a restricted staff area. No changes to a live site are part of this repository.

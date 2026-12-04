@@ -3,7 +3,7 @@
   'use strict';
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
-  if (typeof document !== 'undefined') api.init(document);
+  if (typeof document !== 'undefined') { window.CoastalClasses=api; api.init(document); }
 })(function () {
   'use strict';
   const FEED = 'https://app.jackrabbitclass.com/jr3.0/Openings/OpeningsJSON?orgID=522598';
@@ -72,14 +72,14 @@
     const openingValue = number(row.openings?.calculated_openings);
     const openings = openingValue === null ? null : Math.max(0,Math.floor(openingValue));
     const fee = number(row.tuition?.fee);
-    const placement = /^(?:girls\s+)?level\s*[23]$/i.test(name) || /^girls\s+level\s*[23]$/i.test(category2);
+    const placement = /\blevel\s*[23]\b/i.test(name+' '+category2);
     const registration = placement ? null : actionUrl(row.online_reg_link, row.id);
     return {
       placement, id:String(row.id ?? `row-${index}`), name, category1, category2,
       program:category2 || category1 || name,
       days, dayLabel:days.length ? days.map(key => DAY_NAMES[DAY_KEYS.indexOf(key)]).join(', ') : 'Day Not Listed',
-      start:minutes(row.start_time), time:`${timeLabel(row.start_time)} – ${timeLabel(row.end_time)}`,
-      ages:ageLabel(row.min_age,row.max_age), openings,
+      start:minutes(row.start_time), end:minutes(row.end_time), time:`${timeLabel(row.start_time)} – ${timeLabel(row.end_time)}`,
+      ages:ageLabel(row.min_age,row.max_age), minMonths:months(row.min_age), maxMonths:months(row.max_age), openings,
       fee:fee !== null && fee >= 0 ? fee : null, billing:clean(row.BillingCycle,50),
       registration,
       // Do not retain or display provider descriptions: these can contain internal/outdated remarks.
@@ -316,14 +316,31 @@
           const item=node('div');item.append(node('dt',label),node('dd',value));facts.append(item);
         }
         card.append(facts);
+        const guideData=window.COASTAL_CONCEPT_DATA?.programs?.find(p=>p.id===keyFor(row));
+        if(guideData){
+          const details=node('details',undefined,'class-insight');
+          details.append(node('summary','What will they learn?'),node('p',guideData.desc),node('p',guideData.eligibility));
+          card.append(details);
+        }
         const verb=row.placement?'Arrange an evaluation':action?(action.waitlist?'Join waitlist':'Register for this class'):'Ask the front desk';
         const link=node('a',verb,'button live-class-action'+(action?.waitlist || !action?' secondary-action':''));
         link.href=action ? action.url : 'tel:+17605990871';
         if(action){link.target='_blank';link.rel='noopener noreferrer';}
         link.setAttribute('aria-label',verb+' · '+row.name+', '+row.dayLabel+', '+row.time+(action?', opens Jackrabbit separately, return to this tab when done':', call Coastal'));
-        card.append(link);fragment.append(card);
+        card.append(link);
+        if(!row.placement && (action?.waitlist || !action || !row.openings)){
+          const other=filterRows(rows.filter(r=>keyFor(r)===keyFor(row)&&r.openings>0&&r.registration&&!r.registration.waitlist&&r.id!==row.id&&r.ages===row.ages&&r.days.length));
+          other.sort((a,b)=>Number(b.days.includes(wantedDay||row.days[0]))-Number(a.days.includes(wantedDay||row.days[0])) || Math.abs(a.start-row.start)-Math.abs(b.start-row.start));
+          if(other.length){const alt=other[0],a=node('a','Also open · '+alt.dayLabel+' '+alt.time.split(' – ')[0],'nearby-time');a.href='classschedules.html?program='+encodeURIComponent(keyFor(row))+'&day='+alt.days[0]+'&slot='+encodeURIComponent(alt.id);card.append(a);}
+        }
+        if(!row.placement&&keyFor(row)!=='coastal-cruisers'&&row.end-row.start>=45){const a=node('a','Check Pilates overlap','fit-link');a.href='wellness.html?start='+row.start+'&end='+row.end+'&day='+row.days[0]+'#overlap';card.append(a);}
+        fragment.append(card);
       }
-      grid.append(fragment);empty.hidden=filtered.length!==0;
+      grid.append(fragment);
+      const targetId=new URL(location.href).searchParams.get('slot');
+      if(firstLoad && targetId&&!prior){const el=[...grid.children].find(x=>x.dataset.classId===targetId);if(el){el.classList.add('chosen-slot');requestAnimationFrame(()=>el.scrollIntoView({block:'center'}));}}
+      window.CoastalDemo?.offer(grid,selected,wantedDay,filtered);
+      empty.hidden=filtered.length!==0;
       allDays.hidden=!wantedDay;
       host.classList.toggle('one-day', Boolean(wantedDay));
       status.textContent=filtered.length+' '+(filtered.length===1?'class time':'class times')+(wantedDay?' on '+DAY_NAMES[DAY_KEYS.indexOf(wantedDay)]:'');
@@ -394,5 +411,5 @@
     if (prior && dayLinks.has(prior.daily)) dailyChoice = prior.daily;
     load();
   }
-  return {FEED,DIRECT,months,ageLabel,timeLabel,actionUrl,normalizeRow,filterRows,feeLabel,init};
+  return {FEED,DIRECT,months,ageLabel,timeLabel,actionUrl,normalizeRow,filterRows,feeLabel,keyFor,init};
 });
