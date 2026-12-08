@@ -15,9 +15,20 @@ This website preview runs on GitHub Pages from the root of the main branch. All 
 The class cards use Jackrabbit’s public feed. If it fails, the page offers direct daily listings with no cached openings. A desktop click requests a separate window. Phones and blocked popups use standard links. The site does not collect credentials or monitor the contents of Jackrabbit windows.
 
 
+## Try the four interactive tools
+
+Start with [the preview tour](tour.html). Use one browser and device for the whole walkthrough. All bookings stay in browser storage. No payment details, personal information or messages are required. Registration links marked as live leave the simulation.
+
+- Use [the finder](events.html?type=camp&age=6&length=full#find) to select a full camp, try an alternative, enter two ages and book two practice places. The date changes on the calendar too.
+- Compare [Saturday and Sunday party times](parties.html) at 25 and 26 gymnasts. Review the fee, simulate the deposit, change the reservation, then cancel it. The weekend schedule uses sample times and statuses. Prices follow the published party chart. Confirm current policies before real use.
+- Compare [private lessons](lessons.html) at 30 and 60 minutes. These examples use one fictional coach. An existing booking blocks overlapping slots.
+- Use the [front desk view](operations.html#desk-bookings) to check the same device’s practice bookings. The [enrollment report](operations.html#seats) uses separate fictional counts. Try the aggregate CSV, section review, a simulated enrollment and the staffing scenario. Imported data stays in the tab. Reload to reset report edits.
+
+Real capacity and payment must remain authoritative in the booking provider. This public example has no staff authentication, multi-device inventory, slot locks, refunds or live party, lesson or event data. Do not enter customer details or upload private reports.
+
 ## Family experience preview
 
-- [Camps and events](events.html) · [Calendar](calendar.html) · [Party planner](parties.html)
+- [Camps and events](events.html) · [Calendar](calendar.html) · [Party weekends](parties.html)
 - [Class quiz](finder.html) · [First visit](visit.html) · [Spanish guide](es.html) · [Lessons](lessons.html)
 - [Team](team.html) · [Coaching](coaches.html) · [Example profiles](athletes.html) · [Adult Wellness](wellness.html)
 - [Operations demonstration](operations.html) — fictional sections only. Try the filters, a sample preference and a front-desk notice. Review and approve an example, then revisit Home or Calendar in the same browser. Clear sample changes from the demo.

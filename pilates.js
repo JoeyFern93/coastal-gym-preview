@@ -53,13 +53,13 @@
     const copy=document.createElement('p');
     copy.textContent='Adult Mat Pilates · '+label(first,true)+' · '+time(first)+'. Upstairs, '+fit.before+' min after drop-off and '+fit.after+' min before pickup.';details.append(copy);
     const book=document.createElement('a');book.href=first.url;book.target='_blank';book.rel='noopener noreferrer';
-    book.textContent='Book Pilates for '+label(first)+' ↗';book.className='gym-pilates-now';details.append(book);
+    book.textContent='Book Pilates for '+label(first);book.className='gym-pilates-now';details.append(book);
     if(available.length>1){
       const more=document.createElement('details'),heading=document.createElement('summary');
       heading.textContent='Other Pilates dates during class';more.append(heading);
       for(const s of available.slice(1)){
         const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';
-        a.textContent='Book Pilates · '+label(s)+' · '+time(s)+' ↗';more.append(a);
+        a.textContent='Book Pilates · '+label(s)+' · '+time(s);more.append(a);
       }
       details.append(more);
     }

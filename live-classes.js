@@ -255,7 +255,7 @@
       const photo = doc.querySelector('.route-photo');
       const programData=window.COASTAL_CONCEPT_DATA?.programs?.find(p=>p.id===selected);
       if(photo) {
-        const next='assets/program-'+(programData?.image || 5)+'.webp';
+        const next=(doc.body.classList.contains('core')?'../':'')+'assets/program-'+(programData?.image || 5)+'.webp';
         if(photo.getAttribute('src')!==next) photo.setAttribute('src',next);
         photo.alt=''; // The nearby heading identifies the program. The photograph is decorative here.
       }
@@ -359,6 +359,15 @@
       status.textContent='Checking current class times…';updated.textContent='';
       const controller=new AbortController();
       const timer=setTimeout(()=>controller.abort(),12000);
+      const slow=doc.createElement('p');
+      slow.className='co-note';
+      const offerDirect=setTimeout(()=>{
+        const direct=doc.createElement('a');
+        direct.href=DIRECT;direct.target='_blank';direct.rel='noopener noreferrer';
+        direct.className='text-link';direct.textContent='Open Jackrabbit’s schedule';
+        slow.append('Still checking times. ',direct,' or wait here for the class cards.');
+        status.after(slow);
+      },3500);
       try{
         const response=await fetch(FEED,{method:'GET',credentials:'omit',mode:'cors',cache:'no-store',headers:{Accept:'application/json'},signal:controller.signal});
         if(!response.ok) throw Error('Schedule unavailable');
@@ -379,7 +388,7 @@
         refresh.textContent='Try again';
         status.textContent='Couldn’t check openings';error.hidden=false;
       }finally{
-        clearTimeout(timer);pending=false;refresh.disabled=false;host.setAttribute('aria-busy','false');
+        clearTimeout(offerDirect);slow.remove();clearTimeout(timer);pending=false;refresh.disabled=false;host.setAttribute('aria-busy','false');
         if (firstLoad) {
           firstLoad = false;
           if (prior?.dailyOpen) daily.open = true;

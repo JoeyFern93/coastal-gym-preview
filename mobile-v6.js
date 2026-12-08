@@ -9,6 +9,11 @@
   function showHash() {
     let id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch (_) { return; }
+    if(id==='start-by-age'){
+      const guide=document.getElementById(id);
+      if(guide){guide.open=true;guide.scrollIntoView({block:'start'});}
+      return;
+    }
     const card = $$('.program-card').find(item => item.id === id);
     if (!card) return;
     // A direct program link must reveal its destination even when a previous filter hid it.

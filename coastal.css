@@ -229,3 +229,115 @@ body:has(dialog[open]){overflow:hidden}
 .gym-fit small{display:block;line-height:1.55;color:var(--muted);font-size:.78rem}
 .peek-data .quick-choice{padding-right:6px}
 @media(max-width:430px){.quick-choice .quick-facts{flex-basis:143px;font-size:.81rem}.quick-choice a.book-inline{font-size:.79rem;padding-inline:11px}.peek-data{max-height:365px}}
+
+/* Shared family navigation and activity illustrations. */
+.more-grid.parent-cards{scroll-margin-top:30px;gap:18px;border:0;background:none}
+.parent-cards .more-item{position:relative;display:flex;flex-direction:column;align-items:flex-start;background:white;padding:clamp(22px,3vw,38px);border:1px solid var(--line);border-radius:20px}
+.parent-cards .more-item:hover,.parent-cards .more-item:focus-within{border-color:var(--teal);box-shadow:0 7px 20px #173f4b0c}
+.parent-cards .more-item img{padding:6px;background:#e1f5f1;border-radius:20px;margin-bottom:22px}
+.parent-cards .more-item:nth-child(2) img{background:#fff1d2}
+.parent-cards .more-item:nth-child(3) img{background:#dfedfb}
+.parent-cards h3{font-size:clamp(1.25rem,1.7vw,1.6rem);letter-spacing:-.035em;line-height:1.22;margin:0}
+.parent-cards .more-item p{margin:14px 0 20px;line-height:1.65;font-size:.98rem}
+.parent-cards .more-item a{margin-top:auto;min-height:40px;color:var(--sea);align-items:center}
+.parent-cards .more-item a:after{position:absolute;inset:0;content:""}
+.new-family{background:#e6f5f2;padding:0 22px;border-radius:16px;margin:18px 0 20px;scroll-margin-top:24px}
+.new-family summary{padding:17px 0;cursor:pointer;font-weight:800;line-height:1.4}
+.new-family[open]{padding-bottom:16px}
+.new-family p{font-size:.94rem;line-height:1.55;margin:8px 0}
+.new-family div{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.new-family a,.booking-help a,.demo-line a,.booking-alert a,.answer a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.new-family div a{background:#fff;border-radius:10px;padding:12px 14px;font-size:.9rem;min-height:46px;display:flex;align-items:center}
+#guest-ages .co-field,.co-inside .co-field{margin-block:12px}
+#co-dialog .checkline input{height:22px;width:22px;flex:none}
+.co-main button:disabled,#co-dialog button:disabled{cursor:default;opacity:.62}
+.co-main #insight,.co-main #summary{background:var(--foam);border:1px solid #c3dedb}
+#insight .actions,#desk-bookings .actions,.booking-card,.schedule-top,.range-controls,.booking-alert,.slotday>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#insight .actions,#desk-bookings .actions{justify-content:flex-start;gap:18px}
+#insight h2,#desk-bookings h2,.schedule-top h2,.setup h2,#mine h2{margin:0;font-size:clamp(1.4rem,2.1vw,2rem);line-height:1.18;letter-spacing:-.035em}
+#sheets .co-field input{padding:10px;background:white;height:auto}
+#sheets div{gap:20px}
+.booking-head{display:flex;padding-block:36px 24px;justify-content:space-between;gap:20px;align-items:center}
+.booking-head h1{font-size:clamp(2.25rem,5vw,4.5rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 14px}
+.booking-head p:not(.eyebrow){max-width:65ch;margin:0;color:var(--muted);line-height:1.55}
+.booking-head img{margin-right:6%;width:105px}
+.book-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:22px;align-items:start}
+.book-layout .co-box{padding:clamp(20px,2.6vw,34px)}
+.setup .co-field,.durations{margin:18px 0 12px}
+.durations{border:0;padding:0;min-width:0}
+.durations legend{font-weight:bold;font-size:.9rem;margin-bottom:6px}
+.durations label{padding:12px 10px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;margin:6px 0;font-weight:800;cursor:pointer}
+.durations input{width:19px;height:19px;accent-color:var(--sea)}
+.durations label:has(:checked){background:var(--foam);border-color:var(--teal)}
+.setup p,.booking-card small,.co-inside p,.booking-help p{line-height:1.55}
+.setup .money{color:var(--sea);font-size:2.1rem;font-weight:800;margin:0}
+.money small{font-size:1rem}
+.setup .money+p{margin:0}
+.schedule-top h2{margin:0!important}
+.range-controls{font-size:.93rem;padding-block:6px}
+.slotday{padding:15px 0;border-top:1px solid var(--line)}
+.slotday:last-child{padding-bottom:0}
+.availability{color:#775129;background:#fcf0df;padding:3px 11px;font-size:.78rem;font-weight:800;border-radius:14px}
+.availability.yes{color:#14583e;background:#e0f3e9}
+.slotgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:8px}
+.slotgrid:not(:empty){margin-top:10px}
+.slotgrid button{border:1px solid #90bfbe;background:white;padding:10px 7px;border-radius:12px;text-align:center;color:var(--ink);font-weight:800;font-size:.98rem;cursor:pointer}
+.slotgrid small{display:block;font-size:.76rem;margin-top:3px;color:var(--sea)}
+.slotgrid button[aria-pressed=true],.slotgrid button:enabled:hover{background:var(--navy);border-color:var(--navy);color:white}
+.slotgrid button[aria-pressed=true] small,.slotgrid button:enabled:hover small{color:#ceeee9}
+.slotgrid button:disabled{background:#f2f3f2;color:#586364;border-color:#d4dddd;opacity:1}
+.slotgrid button:disabled small{color:#586364}
+#summary{border-radius:14px;margin-top:20px;padding:22px;scroll-margin-bottom:30px}
+#summary p{margin:10px 0}#summary h3{margin:6px 0;font-size:1.2rem}
+.saved-bookings{margin-block:18px}.booking-card{padding-block:14px;border-bottom:1px solid var(--line)}
+.booking-card:last-child{border-bottom:0}.booking-card small{display:block;color:var(--muted)}
+.booking-help{max-width:70ch;margin:36px 0}
+.visit-tip{color:var(--sea);font-weight:800}
+#seats,#choose,#desk-bookings,#trial,#requests,#notices,#find{scroll-margin-top:25px}
+#booking-error:not(:empty){color:#852b24;font-weight:800}
+@media(max-width:850px){
+ .book-layout{grid-template-columns:1fr;gap:14px}.booking-head img{width:74px;margin:0}
+ .booking-head{padding:22px 0 16px}.booking-alert{gap:6px}.parent-cards .more-item{padding:20px}
+ .booking-head h1{font-size:2.1rem}.slotgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .more-grid.parent-cards{gap:12px}.parent-cards .more-item{display:grid;grid-template-columns:55px 1fr;align-items:center;gap:0 14px}
+ .parent-cards .more-item img{width:55px;height:55px;padding:4px;border-radius:16px;margin:0}
+ .parent-cards .more-item p,.parent-cards .more-item a{grid-column:1/-1}
+ .parent-cards .more-item p{margin:12px 0 5px;font-size:.95rem}
+ .parent-cards .more-item a{justify-self:start;min-height:42px}
+ .new-family{padding-inline:14px}.new-family div a{width:100%}.new-family div{gap:6px}
+ .booking-head{position:relative;display:block}.booking-head img{display:none}.booking-head .eyebrow{margin-bottom:10px}
+ .booking-head p:not(.eyebrow){font-size:.96rem}.book-layout .co-box{padding:17px}
+ .booking-alert a{padding:5px 0}.range-controls{gap:5px;font-size:.83rem}
+ .schedule-top{gap:3px}.schedule-top .co-check{font-size:.8rem}.booking-card .co-link{min-height:40px}
+ .slotday{padding:12px 0}.setup .co-field{margin-block:12px 9px}.setup p{margin:8px 0;font-size:.9rem}
+ #insight .actions,#desk-bookings .actions{gap:10px 14px}
+ .co-main #seats .co-row>.co-field{flex-basis:125px}.ops-row .co-link{display:block}
+}
+
+.walkthrough article{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.walkthrough h2,.walkthrough p{margin:0}
+.walkthrough p{margin-bottom:10px;line-height:1.55}
+.walkthrough .button{margin-top:auto}
+.co-strip .wrap>span:first-child a{text-decoration:underline;text-underline-offset:3px}
+#insight h2,#insight p,.saved-bookings h2,.setup h2{margin-bottom:12px}
+#desk-bookings p,#insight p{line-height:1.5}
+#co-dialog .co-inside{padding-top:32px}
+#co-dialog .eyebrow{line-height:1.5}
+#co-dialog .actions{gap:8px}
+#co-dialog .button{padding:12px 15px}
+#co-dialog .co-inside h3{font-size:1.2rem;margin-bottom:8px}
+#co-dialog .co-inside p{margin-block:10px}
+.co-main .slotday button:disabled{opacity:1}
+@media(max-width:700px){
+ #co-dialog .co-inside{padding:22px 19px}
+ #co-dialog .co-inside h2{font-size:1.52rem;margin-bottom:12px}
+ #co-dialog .co-inside p{font-size:.93rem}
+ #co-dialog .co-inside .eyebrow{font-size:.68rem}
+ .co-strip .wrap>span:first-child a{min-height:34px}
+ .co-main #sheets div{gap:8px 12px}
+ .co-main .walkthrough{grid-template-columns:1fr}
+ .co-main .walkthrough article{gap:9px}
+ .co-main .walkthrough h2{font-size:1.55rem}
+}
