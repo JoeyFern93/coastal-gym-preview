@@ -8,9 +8,21 @@ button,select,input,textarea{font:inherit;color:inherit}button,select,input[type
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}nav button{padding:13px 8px;font-size:15px;justify-content:flex-start;gap:10px}nav i{font-size:12px;font-style:normal;border-radius:50%;min-width:25px;line-height:25px;background:#def1ee;color:var(--teal)}
 .grid{display:grid;grid-template-columns:1.19fr 1fr;gap:22px;align-items:start;margin-bottom:24px}.grid>*{min-width:0}.panel{padding:clamp(16px,2.3vw,28px);border:1px solid var(--line);border-radius:19px;background:white}.stack{display:grid;gap:16px}.stack>*{min-width:0}label,legend{font-weight:700;font-size:14px}input:not([type=checkbox]),select,textarea{width:100%;display:block;margin-top:5px;background:white;border:1px solid #a7bfbd;font-size:16px;padding:11px;border-radius:9px;min-height:45px;font-weight:400;min-width:0;max-width:100%}textarea{resize:vertical}input[type=checkbox]{width:19px;height:19px;flex-shrink:0;margin:2px 0;vertical-align:middle}.check{display:flex;gap:9px;align-items:flex-start}.twos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}fieldset{margin:0;border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}.choices{display:flex;flex-wrap:wrap;gap:12px}.soft{background:#eef7f5;padding:15px;border-radius:12px}.file{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}.file img{width:100%;border-radius:7px;display:block}.file button{width:100%;margin-top:5px}input[type=file]{font-size:13px!important;padding:6px!important}input::file-selector-button{background:#eff5f4;border:0;color:var(--teal);border-radius:6px;font-weight:bold;padding:7px}.ocr{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:200px;overflow:auto}details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:14px}details p{margin-top:8px;font-size:14px;color:var(--muted)}.side{background:#e4eeec;border-radius:18px;padding:20px;position:sticky;top:12px;display:grid;gap:13px}.side select{margin:0}.phone{max-width:356px;width:100%;margin:0 auto;border:6px solid var(--navy);border-radius:26px;background:white;overflow:hidden;box-shadow:0 12px 26px #102d3d0d}.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:12px;font-weight:700}.topbar img{width:108px}.screen{min-height:330px;overflow-wrap:anywhere}.screen h2{font-size:26px}.banner{background:#fff0c8;padding:14px 18px;border-block:1px solid #e4ca86;font-size:14px;color:#493500}.banner button{margin-top:6px;color:inherit;background:none;padding:0;text-decoration:underline;border:0;min-height:34px}.content{padding:18px;display:grid;gap:14px}.card{border-radius:12px;background:#e3f6f1;padding:16px;display:grid;gap:10px;font-size:14px}.card img{max-height:170px;width:100%;object-fit:contain}.card button{width:100%}.static{border-top:1px solid var(--line);padding:14px 0;color:var(--muted);font-size:13px}.static strong{display:block;color:var(--navy);font-size:15px}.summary{display:grid;gap:12px;overflow-wrap:anywhere}.summary div{border-bottom:1px solid var(--line);padding-bottom:10px}.summary b{display:block;font-size:12px;letter-spacing:.03em;color:var(--teal);margin-bottom:3px}.yellow{background:#fff2d1;color:#553b0b;padding:12px 14px;border-radius:10px;font-size:14px}.times button{justify-content:flex-start;text-align:left;display:block;padding:14px}.times span{display:block;margin-top:5px;font-weight:400}.error{font-size:14px;color:#9e2b0e;font-weight:700}.error:empty{display:none}dialog{border:0;width:min(430px,92%);padding:22px;border-radius:18px;color:inherit}dialog::backdrop{background:#102b40a6}.mobile{display:none}footer{padding:10px 0 36px;max-width:810px}footer a{color:var(--teal)}[hidden]{display:none!important}
 @media(max-width:780px){.grid{display:flex;flex-direction:column;gap:14px}.grid>*{width:100%}.side{position:static}.intro{padding:20px 0}.intro p{font-size:14px}nav button{display:grid;justify-content:center;justify-items:center;gap:4px;font-size:13px}.mobile{display:inline-flex}.side{padding:15px}header img{width:98px}header .tag{display:none}header .shell{gap:6px}.row{gap:8px}.shell{width:94%}.file{grid-template-columns:80px minmax(0,1fr);gap:10px}.panel{padding:16px}.twos{grid-template-columns:1fr}.phone{border-width:4px}.tag{font-size:11px}.times{gap:9px}.times button{padding:10px}.card{padding:13px}.content{padding:14px}.screen h2{font-size:22px}}
+</style><style>
+#board{padding:30px 0 42px}.topButtons,.actions,.rail,.dActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.heroBoard{display:flex;gap:18px;align-items:center;justify-content:space-between;margin:4px 0 24px;flex-wrap:wrap}.heroBoard h1{font-size:clamp(30px,4vw,43px);margin:5px 0 7px}.heroBoard p{max-width:690px;color:var(--muted);font-size:15px}.heroBoard .primary{min-height:50px;padding-inline:23px}.rail{gap:10px;margin:18px 0}.rail button{padding:13px 16px;min-width:88px;flex:1;display:grid;gap:5px;justify-content:start;text-align:left;font-size:13px}.rail button span{font-weight:800;font-size:26px;line-height:1.1}.rail button[aria-pressed=true]{background:#13374d;color:#fff;border-color:#13374d}.boardList{background:white;border-radius:16px;border:1px solid var(--line);overflow:hidden}.boardLine{display:grid;grid-template-columns:minmax(230px,1.4fr) minmax(125px,.75fr) minmax(150px,1fr) minmax(186px,1fr);align-items:center;gap:18px;padding:17px 18px;border-bottom:1px solid #dbe7e7;font-size:14px;overflow-wrap:anywhere}.boardLine:last-child{border-bottom:0}.boardLine strong{font-size:16px;display:block;line-height:1.25;margin-bottom:4px}.boardLine small{display:block;font-size:12px}.boardLine .hint{font-size:13px}.boardHead{background:#ebf1f0;font-size:12px;font-weight:750;padding-block:10px}.state{display:inline-block;padding:5px 10px;background:#e9eef2;color:#405565;border-radius:7px;font-size:12px;font-weight:800;margin-bottom:4px}.state.live{background:#d8f5e9;color:#135c48}.state.scheduled{background:#e1efff;color:#1a5482}.state.review{background:#fff0c6;color:#78530f}.state.draft{background:#f1e7fa;color:#62428d}.boardLine .actions{gap:6px}.boardLine button{min-height:39px;padding:8px 12px;font-size:13px}.dashboardInfo{padding:15px 18px;background:#e2efeb;border-radius:12px;display:flex;align-items:center;gap:16px;justify-content:space-between;font-size:14px}.dashboardInfo b{color:#075a52}.dashboardInfo select{display:inline-block;margin:0 0 0 7px;width:auto;font-size:14px;min-height:40px;padding:8px}.boardSearch{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}.boardSearch input[type=search]{max-width:335px;margin-top:0}.boardSearch select{width:auto;min-width:145px;margin:0}.boardSearch .hint{margin-left:auto}.dashNote{margin:16px 0;color:var(--muted);font-size:14px}.howWorks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 14px}.howWorks article{border:1px solid var(--line);padding:18px;border-radius:12px;background:white}.howWorks article h3{margin-bottom:8px;font-size:17px}.howWorks article p{font-size:14px;color:var(--muted)}#boardFlash:empty{display:none}#boardFlash{padding:12px;font-weight:600;margin-bottom:12px;color:var(--teal);background:#e2f5ec;border-radius:9px}.dActions button{width:100%}#board .hint,#inside{overflow-wrap:anywhere}#working{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}#working .hint{max-width:75ch}.quiet{background:transparent;border-color:transparent;text-decoration:underline}.danger{color:#983125;border-color:#dfb6aa}.boardLine.now{background:#f4fcf9}
+@media(max-width:920px){.boardLine{grid-template-columns:1fr 1fr;gap:10px 18px}.boardLine>:nth-child(2){justify-self:end;text-align:right}.boardLine .actions{justify-content:end}.boardHead{display:none}.rail{display:grid;grid-template-columns:repeat(4,1fr)}.dashboardInfo{display:grid;gap:10px}.howWorks{grid-template-columns:1fr}.boardSearch{flex-wrap:wrap}.boardSearch .hint{margin:0}.boardSearch input[type=search]{max-width:none}.rail button{min-width:0;padding:9px 12px}.rail button:nth-child(1){grid-column:span 2}.rail button:nth-child(4){grid-column:span 1}.boardSearch select{font-size:14px}.boardLine .actions button{min-height:44px}}
+@media(max-width:570px){#board{padding-top:16px}.dashboardInfo{font-size:13px;padding:12px}.dashboardInfo select{display:block;margin:6px 0 0;width:100%;font-size:16px}.boardLine{grid-template-columns:1fr auto;align-items:start;padding:16px 14px;gap:12px}.boardLine>:nth-child(2){max-width:110px}.boardLine>:nth-child(n+3){grid-column:1/-1}.boardLine .actions{justify-content:stretch}.actions button{flex:1}.boardLine .actions button{padding-inline:7px}.boardLine strong{font-size:15px}.rail button{font-size:12px;min-height:62px;padding:8px}.rail{gap:6px;grid-template-columns:repeat(3,1fr)}.rail button:nth-child(1){grid-column:span 3;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;min-height:44px}.rail button span{font-size:21px}.heroBoard .primary{width:100%;min-height:46px}.heroBoard{gap:12px;margin-bottom:14px}header .topButtons button{font-size:12px;padding:8px}.topButtons{gap:3px}.boardSearch .hint{font-size:12px}.boardSearch select{max-width:70%;min-width:120px;width:60%}.dashboardInfo b{display:block}.boardLine small{font-size:12px}.heroBoard h1{font-size:30px}.heroBoard p{font-size:14px}#working .hint{font-size:12px}}
 </style></head>
-<body><header><div class="shell"><img src="assets/coastal-logo.png" alt="Coastal Gymnastics Academy"><span class="tag">Staff demo · Sample dates</span><button id="reset">Start over</button></div></header>
-<main class="shell"><div class="intro"><div class="kicker">Coastal staff tools</div><h1>Post one notice across the gym.</h1><p>Try a camp flyer or a closure. Check the details, approve the notice and move the clock forward to see what families see. Nothing is sent or published.</p></div>
+<body><header><div class="shell"><img src="assets/coastal-logo.png" alt="Coastal Gymnastics Academy"><span class="tag">Staff demo · Sample dates</span><div class="topButtons"><button id="dashLink">All notices</button><button id="reset">Start over</button></div></div></header>
+<main id="board" class="shell" hidden>
+<div class="heroBoard"><div><div class="kicker">Coastal staff tools &nbsp; / &nbsp; Demo</div><h1>Announcements</h1><p>Manage notices across Home, Schedule and Events. Try reviewing the camp flyer or changing a closure date. All changes stay in this tab.</p></div><button class="primary" id="newItem">New announcement</button></div>
+<div class="dashboardInfo"><div><b>Practice clock</b> &nbsp; <span id="clockText"></span><br><span id="clockHelp">Move ahead to see notices go live and expire automatically.</span></div><label>View on<select id="simDate"><option value="2026-12-14T10:00">Dec 14, 2026</option><option value="2026-12-24T10:00">Dec 24, 2026</option><option value="2026-12-27T10:00">Dec 27, 2026</option><option value="2027-01-01T10:00">Jan 1, 2027</option><option value="2027-01-03T10:00">Jan 3, 2027</option></select></label></div>
+<div class="rail" aria-label="Filter announcements by status" id="stateFilters"></div>
+<div class="boardSearch"><input type="search" aria-label="Search notices" placeholder="Search announcements" id="terms"><select id="onPage" aria-label="Filter by page"><option value="">All pages</option><option value="home">Home</option><option value="schedule">Schedule</option><option value="events">Events</option></select><div class="hint" id="totalItems"></div></div>
+<div id="boardFlash" role="status"></div><div class="boardList"><div class="boardLine boardHead"><span>Announcement and pages</span><span>Status</span><span>Display window (Pacific)</span><span>Actions</span></div><div id="noticeRows"></div></div>
+<div class="howWorks"><article><h3>Front desk</h3><p>Create notices, attach flyers and edit drafts. An edit to a published notice stays in review while the last approved version remains visible.</p></article><article><h3>Publisher and backup</h3><p>Check details, schedule the start and removal, return a draft for edits or take an urgent notice down early.</p></article><article><h3>Management</h3><p>Choose who can publish and delete. Archive old notices for reuse. This practice dashboard lets you try every role.</p></article></div>
+<p class="dashNote"><b>About this demonstration.</b> The included Wix version uses the CMS dashboard with saved views and permissions. The custom layout here illustrates the work. Flyer reading, automatic signup changes and popups are additional features. All records are fictional. Nothing is sent to the gym or Jackrabbit. Reload to reset.</p><button id="oldDemo">Try the flyer walkthrough</button>
+</main><main class="shell" id="editor"><div id="working"><span id="workingMsg" class="hint">Use All notices to manage drafts, scheduled updates and expired notices.</span><button id="saveDraft">Save draft and close</button></div><div class="intro"><div class="kicker">Coastal staff tools</div><h1>Post one notice across the gym.</h1><p>Try a camp flyer or a closure. Check the details, approve the notice and move the clock forward to see what families see. Nothing is sent or published.</p></div>
 <nav aria-label="Notice workflow"><button id="deskTab" aria-pressed="true"><i>1</i>Front desk</button><button id="reviewTab" aria-pressed="false"><i>2</i>Review</button><button id="familyTab" aria-pressed="false"><i>3</i>Family view</button></nav>
 <div class="grid"><div class="panel stack" id="work">
 <div class="row"><span id="status" class="tag" role="status">Draft</span><button class="mobile" id="see">See phone preview</button></div>
@@ -53,7 +65,7 @@ const fmt=d=>new Date(d+'Z').toLocaleString('en-US',{timeZone:'UTC',month:'short
 function sample(isEvent){
  const c=document.createElement('canvas');c.width=880;c.height=1060;const g=c.getContext('2d');g.fillStyle='#e3f6f2';g.fillRect(0,0,880,1060);g.fillStyle='#0b3e56';g.fillRect(0,0,880,255);g.fillStyle='#fff';g.font='bold 47px Arial';g.fillText('COASTAL  /  GYMNASTICS',55,104);g.font='bold 72px Arial';g.fillText(isEvent?'WINTER CAMP':'GYM CLOSED',52,207);g.fillStyle='#006b70';g.font='bold 52px Arial';g.fillText(isEvent?'DECEMBER 28':'JANUARY 1',52,370);g.fillStyle='#113245';g.font='bold 43px Arial';(isEvent?['9 AM TO 2 PM','Ages 5 to 12','Sample fee: $65','Bring lunch and water.','Register by December 26.']:['All classes paused.','The office is closed.','Classes resume January 2.','Check your family portal.']).forEach((t,i)=>g.fillText(t,56,480+88*i));g.fillStyle='#f2cd76';g.fillRect(0,946,880,114);g.fillStyle='#112f44';g.font='bold 32px Arial';g.fillText('SAMPLE ONLY   /   STAFF TRAINING',56,1014);return c.toDataURL('image/png')
 }
-function choose(event){
+function choose(event){$('scan').disabled=false;$('enlarge').disabled=false;
  ++seq;$('desk').reset();$('camp').setAttribute('aria-pressed',event);$('closure').setAttribute('aria-pressed',!event);$('kind').value=event?'event':'closure';
  $('headline').value=event?'Winter camp for ages 5–12':'The gym is closed January 1';
  $('body').value=event?'December 28, 9am to 2pm. $65 per gymnast. Bring lunch and water. Sign up by December 26.':'No classes on January 1. The office is closed. Classes resume January 2. Check the Parent Portal for your family’s schedule.';
@@ -94,7 +106,7 @@ function paint(){
  wire();if(view&&visible&&a.format==='popup'&&!seen){seen=true;showModal(card(a,m,true))}
 }
 function switchStep(s){
- step=s;for(const id of ['desk','review','family']){$(id).hidden=s!==id;$(id+'Tab').setAttribute('aria-pressed',s===id)}
+ step=s;$('saveDraft').hidden=s!=='desk';$('workingMsg').textContent=s==='review'?'Review the notice. Return to All notices to see the review queue.':s==='family'?'This version is approved in the demo. Return to All notices to see its status.':'Use All notices to manage drafts, scheduled updates and expired notices.';for(const id of ['desk','review','family']){$(id).hidden=s!==id;$(id+'Tab').setAttribute('aria-pressed',s===id)}
  $('err').textContent='';paint();$('deskTab').parentElement.scrollIntoView({block:'start'})
 }
 function error(t){$('err').textContent=t;$('err').scrollIntoView({block:'center'})}
@@ -103,7 +115,7 @@ function review(){
  const a=data();if(!a.headline||!a.body||a.event&&!a.arrival)return error('Add a clear headline and all required details.');
  if(!a.pages.length)return error('Choose at least one destination page.');
  if(a.end<=a.begin||a.event&&!(a.cut>a.begin&&a.end>a.cut))return error('Choose a start, then a registration cutoff if applicable, then a later removal time.');
- ready=true;stage='Waiting for review';$('checked').checked=false;
+ ready=true;saveCurrent('review');stage='Waiting for review';$('checked').checked=false;
  let facts=[['Headline',a.headline],['For families',a.body],['Placement',a.style+' on '+a.pages.map(k=>pages[k]).join(', ')],['Start',fmt(a.begin)]];
  if(a.event)facts.push(['Booking destination',a.routeName],['Stop registration',fmt(a.cut)],['After signup closes',a.arrival]);facts.push(['Remove',fmt(a.end)]);
  $('checklist').innerHTML=facts.map(([x,y])=>'<div><b>'+esc(x)+'</b>'+esc(y)+'</div>').join('')+(a.art?'<button type="button" id="seeart">Compare with flyer</button>':'');
@@ -116,8 +128,8 @@ function family(){
  $('clock').querySelectorAll('button').forEach(b=>b.onclick=()=>{moment=Number(b.dataset.time);paint()});switchStep('family')
 }
 $('desk').oninput=dirty;$('desk').onsubmit=e=>{e.preventDefault();review()};$('deskTab').onclick=()=>switchStep('desk');$('reviewTab').onclick=()=>{switchStep('desk');review()};$('familyTab').onclick=family;
-$('approve').onclick=()=>{if(!ready||!$('checked').checked)return error('Check the notice and tick the review box first.');live=data();moment=1;seen=false;stage='Approved';$('where').value=live.pages.includes('events')?'events':live.pages[0];family()};
-$('sendback').onclick=()=>{ready=false;stage='Returned for changes';switchStep('desk')};$('withdraw').onclick=()=>{live=null;ready=false;stage='Withdrawn · Draft only';switchStep('desk')};$('revise').onclick=()=>{dirty();switchStep('desk')};
+$('approve').onclick=()=>{if(!ready||!$('checked').checked)return error('Check the notice and tick the review box first.');live=data();saveCurrent('approved');moment=1;seen=false;stage='Approved';$('where').value=live.pages.includes('events')?'events':live.pages[0];family()};
+$('sendback').onclick=()=>{ready=false;saveCurrent('draft');stage='Returned for changes';switchStep('desk')};$('withdraw').onclick=()=>{live=null;ready=false;saveCurrent('withdrawn');stage='Withdrawn · Draft only';switchStep('desk')};$('revise').onclick=()=>{dirty();switchStep('desk')};
 $('see').onclick=()=>$('phoneSide').scrollIntoView({block:'start'});$('backwork').onclick=()=>$('work').scrollIntoView({block:'start'});$('where').onchange=paint;$('camp').onclick=()=>choose(true);$('closure').onclick=()=>choose(false);$('reset').onclick=()=>{live=null;step='desk';choose(true);switchStep('desk')};
 $('upload').onchange=async()=>{
  let f=$('upload').files[0];if(!f)return;let ticket=++seq;
@@ -137,4 +149,88 @@ $('scan').onclick=async()=>{
 };
 $('useText').onclick=()=>{let lines=$('raw').value.split(/\n+/).map(s=>s.trim()).filter(s=>s&&!/COASTAL *[/|] *GYMNASTICS|SAMPLE ONLY/i.test(s));if(!lines.length)return error('Add text or enter the fields directly.');$('headline').value=lines[0].slice(0,72);$('body').value=lines.slice(1).join(' · ').slice(0,330);dirty();$('headline').focus()};
 choose(true)
-</script></body></html>
+
+// Local, fictional staff walkthrough. No remote writes.
+const panel=$('board'), editor=$('editor'), labels={all:'All notices',review:'In review',draft:'Draft',live:'Live',scheduled:'Scheduled',expired:'Expired',archived:'Archived'};
+const baseRecord=data(),campImage=source;choose(false);const closedRecord=data();choose(true);
+let entries=[],activeID=null,currentFilter='all',lastID=10;
+function initial(id,a,stage){return {id,content:a,approved:stage==='approved'?a:null,queue:stage==='approved'?'':stage,archived:false}}
+const seed=(template,fields)=>({...template,art:'',...fields});
+entries=[
+initial(1,baseRecord,'review'),
+initial(2,seed(closedRecord,{headline:'Holiday hours at the front desk',body:'The office closes at 4pm on December 23. Classes follow their regular schedule.',begin:'2026-12-10T08:00',end:'2026-12-23T20:00',pages:['home','schedule']}),'approved'),
+initial(3,closedRecord,'approved'),
+initial(4,seed(baseRecord,{headline:'Friday night Open Gym',body:'December 18, 6pm to 8pm. Review the age and supervision rules before signing up.',route:'open',routeName:'Open Gym · Jackrabbit event',begin:'2026-12-08T10:00',cut:'2026-12-18T16:00',end:'2026-12-18T20:00',arrival:'Online registration has ended. Please check in at the front desk.',pages:['events']}),'approved'),
+initial(5,seed(closedRecord,{headline:'Preschool holiday schedule',body:'Check your family schedule in the Parent Portal before coming to class.',begin:'2026-12-18T08:00',end:'2027-01-02T00:00',pages:['schedule']}),'draft'),
+initial(6,seed(baseRecord,{headline:'School break camp',body:'A day of gymnastics during school break. Bring lunch and water.',begin:'2026-11-01T08:00',cut:'2026-11-20T12:00',end:'2026-11-23T15:00',arrival:'Please check in at the front desk.',pages:['events']}),'approved'),
+{...initial(7,seed(closedRecord,{headline:'Fall holiday closure',body:'The gym is closed for the holiday.',begin:'2026-11-20T08:00',end:'2026-11-27T00:00'}),'draft'),archived:true}
+];
+const now=()=>$('simDate').value,publicState=a=>!a?'':now()<a.begin?'scheduled':now()>=a.end?'expired':'live';
+const stateFor=r=>r.archived?'archived':r.queue||publicState(r.approved)||'draft';
+const dateShort=d=>d?fmt(d).replace(' PT',''):'Not set';
+function btn(action,title,id,type=''){return '<button data-op="'+action+'" data-key="'+id+'" class="'+type+'">'+title+'</button>'}
+function renderBoard(){
+ $('clockText').textContent=fmt(now());
+ const needle=$('terms').value.toLowerCase().trim(),which=$('onPage').value;
+ const eligible=entries.filter(r=>(!which||r.content.pages.includes(which))&&[r.content.headline,r.content.body].some(t=>t.toLowerCase().includes(needle)));
+ const matches=(r,k)=>k==='all'||stateFor(r)===k||(!r.archived&&r.approved&&publicState(r.approved)===k);
+ $('stateFilters').innerHTML=Object.keys(labels).map(k=>'<button data-state="'+k+'" aria-pressed="'+(k===currentFilter)+'"><span>'+eligible.filter(r=>matches(r,k)).length+'</span>'+labels[k]+'</button>').join('');
+ let filtered=eligible.filter(r=>matches(r,currentFilter));$('totalItems').textContent=filtered.length+' of '+entries.length+' notices';
+ $('noticeRows').innerHTML=filtered.map(r=>{
+ const a=r.content,s=stateFor(r),published=publicState(r.approved),hasOld=!!(r.queue&&published&&!r.archived);
+ let note=hasOld?'Previous version '+labels[published].toLowerCase():s==='live'&&a.event&&now()>=a.cut?'Signup closed':s==='review'?'Publisher needed':s==='expired'?'Off the site':s==='archived'?'Saved for reuse':s==='scheduled'?'Approved':'';
+ let first=s==='archived'?btn('restore','Restore',r.id):s==='review'?btn('review','Review',r.id,'primary'):s==='expired'?btn('copy','Reuse',r.id):btn('edit',s==='scheduled'?'Reschedule':'Edit',r.id);
+ return '<div class="boardLine" data-item="'+r.id+'"><div><strong>'+esc(a.headline||'Untitled draft')+'</strong><small>'+esc(a.pages.map(k=>k==='schedule'?'Schedule':k==='events'?'Events':'Home').join(', ')||'No pages selected')+(a.art?' &nbsp; / &nbsp; Flyer':'')+'</small></div><div><span class="state '+s+'">'+labels[s]+'</span><small>'+note+'</small></div><div>'+esc(dateShort(a.begin))+'<small>Until '+esc(dateShort(a.end))+'</small></div><div class="actions">'+first+btn('more','Manage',r.id)+'</div></div>'
+ }).join('')||'<div class="panel">No notices match those filters. <button data-op="resetfilters">Clear filters</button></div>'
+}
+function resetFilters(){currentFilter='all';$('terms').value='';$('onPage').value=''}
+function list(message='',clear=false){if($('modal').open)$('modal').close();if(clear)resetFilters();editor.hidden=true;panel.hidden=false;$('dashLink').hidden=true;$('reset').hidden=true;$('boardFlash').textContent=message;history.replaceState(null,'','#dashboard');renderBoard();window.scrollTo(0,0)}
+function saveCurrent(q){
+ let r=entries.find(x=>x.id===activeID);if(!r){r=initial(++lastID,data(),q);entries.unshift(r);activeID=r.id}
+ r.content=data();r.queue=q;r.archived=false;if(q==='approved'){r.approved=live||r.content;r.queue=''}
+ else if(q==='withdrawn'){r.approved=null;r.queue='draft'}return r
+}
+function fillEditor(a){
+ ++seq;$('desk').reset();for(const k of ['headline','body','arrival','format','kind','route','begin','cut','end'])$(k).value=a[k]||'';
+ for(const k of keys)$(k).checked=a.pages.includes(k);
+ source=a.art||'';$('art').src=source||'assets/coastal-logo.png';$('art').alt=source?'Notice artwork':'No flyer attached';$('withArt').checked=!!source;
+ $('scanResult').hidden=true;$('raw').value='';$('scanstatus').textContent=source?'Review the attached flyer or load a different public image.':'An image is optional. Use the text fields below or add a public flyer.';
+ $('camp').setAttribute('aria-pressed','false');$('closure').setAttribute('aria-pressed','false');$('where').value=a.pages[0]||'home';$('scan').disabled=!source;$('enlarge').disabled=!source;dirty()
+}
+function editItem(r,action){
+ if($('modal').open)$('modal').close();panel.hidden=true;editor.hidden=false;$('dashLink').hidden=false;$('reset').hidden=false;history.replaceState(null,'','#notice');
+ const fresh=action==='new'||action==='copy'||action==='sample';activeID=fresh?null:r.id;live=fresh?null:r.approved;seen=false;moment=1;step='desk';
+ if(action==='sample'){choose(true)}else{let a=action==='new'?seed(closedRecord,{headline:'',body:'',begin:'',end:'',cut:'',arrival:'',pages:['home']}):action==='copy'?{...r.content,begin:'',end:'',cut:''}:r.content;fillEditor(a)}
+ $('workingMsg').textContent=fresh?'New draft. Save your progress or send it for review.':live?'An approved version stays in place until the changes are approved.':'Edit this notice and send it for approval when ready.';
+ switchStep('desk');if(action==='review'){review()}else if(action==='preview'&&live){let v=publicState(live);moment=v==='scheduled'?0:v==='expired'?3:live.event&&now()>=live.cut?2:1;$('where').value=live.pages[0]||'home';family()}window.scrollTo(0,0)
+}
+function menu(r){let state=stateFor(r),h='<div class="stack"><span class="kicker">Manage notice</span><h2>'+esc(r.content.headline||'Untitled draft')+'</h2><div class="dActions">';
+ if(r.archived){h+=btn('restore','Restore as a draft',r.id)+btn('askdelete','Delete from this demo',r.id,'danger')}
+ else{
+ h+=btn('edit','Edit text, dates or pages',r.id);
+ if(r.approved)h+=btn('preview','View approved version',r.id);
+ h+=btn('copy','Duplicate as a new draft',r.id);
+ if(r.approved&&state!=='expired')h+=btn('take','Unpublish or cancel schedule',r.id);
+ h+=btn('archive','Archive and remove from site',r.id);
+ }showModal(h+'</div><small>Only the demonstration changes. Reload to restore the sample records.</small></div>')}
+function act(op,id){
+ if(op==='resetfilters'){resetFilters();renderBoard();return}
+ let r=entries.find(x=>x.id===id);if(!r)return;
+ if(op==='more')return menu(r);
+ if(['edit','copy','review','preview'].includes(op)){editItem(r,op);return}
+ if(['archive','askdelete','take'].includes(op)){
+ const q=op==='take'?'Remove this notice from the family view?':op==='archive'?'Archive this notice?':'Delete this sample notice?';
+ showModal('<div class="stack"><h2>'+q+'</h2><p>'+esc(r.content.headline)+'</p><p>'+(op==='askdelete'?'This removes the archived record from this tab. Reload to reset the entire demo.':op==='take'?'The approved schedule is removed. You can still edit the draft.':'It will disappear from the family view. You can restore it as a draft.')+'</p>'+btn('yes'+op,'Confirm',r.id,'danger')+'</div>');return}
+ if(op==='yesaskdelete'&&r.archived){entries=entries.filter(x=>x.id!==id);list('Sample notice deleted.',true);return}
+ if(['restore','yesarchive','yestake'].includes(op)){r.archived=op==='yesarchive';r.approved=null;r.queue='draft';list(r.archived?'Notice archived. Restore it from Archived.':op==='restore'?'Restored as a draft. Review it before republishing.':'Taken off the schedule. The draft is still editable.',true)}
+}
+const dashClick=e=>{const b=e.target.closest('[data-op]');if(b)act(b.dataset.op,Number(b.dataset.key))};
+$('noticeRows').addEventListener('click',dashClick);$('inside').addEventListener('click',dashClick);
+$('stateFilters').onclick=e=>{const b=e.target.closest('[data-state]');if(!b)return;currentFilter=b.dataset.state;$('boardFlash').textContent='';renderBoard()};
+$('terms').oninput=renderBoard;$('onPage').onchange=renderBoard;$('simDate').onchange=renderBoard;
+$('dashLink').onclick=()=>{if(step==='desk'&&stage==='Draft'){const current=entries.find(r=>r.id===activeID);if(!current||JSON.stringify(current.content)!==JSON.stringify(data()))saveCurrent('draft')}list('',true)};
+$('saveDraft').onclick=()=>{saveCurrent('draft');list('Draft saved in this tab. It is ready to edit or submit for review.',true)};
+$('newItem').onclick=()=>editItem(null,'new');$('oldDemo').onclick=()=>editItem(null,'sample');
+$('reset').onclick=()=>{activeID=null;live=null;step='desk';$('scan').disabled=false;$('enlarge').disabled=false;choose(true);switchStep('desk')};
+$('upload').addEventListener('change',()=>{if($('upload').files.length){$('scan').disabled=false;$('enlarge').disabled=false}});
+if(location.hash==='#dashboard')list();</script></body></html>
