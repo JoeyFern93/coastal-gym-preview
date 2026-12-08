@@ -1,0 +1,30 @@
+#age-help {
+  margin: 12px 0 0;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--foam, #e7f5f2);
+  color: var(--ink);
+  scroll-margin-top: 105px;
+}
+#age-help .age-picks { margin: 0; gap: 6px; }
+#age-help details { background: transparent; border: 0; padding: 0; }
+#age-help summary { font-weight: 700; font-size: .94rem; cursor: pointer; line-height: 1.55; padding: 10px 0; }
+#age-help:has(details) { padding-block: 5px; }
+#age-help details[open] { padding-bottom: 10px; }
+#quick button[hidden] { display: none; }
+.age-picks strong { font-size: .95rem; margin-right: 10px; }
+.age-picks button { min-width: 44px; padding: 9px; }
+.young-options { font-size: .97rem; line-height: 1.65; }
+.young-options a { display: inline-block; color: var(--sea); font-weight: 800; text-underline-offset: 3px; }
+.young-options span { margin-left: 6px; }
+.age-picks + .young-options { margin-top: 12px; }
+.event-controls .co-field:has(#age) { flex-basis: 152px; }
+@media(max-width: 720px) {
+  #age-help { padding: 14px; }
+  .young-options span { display: block; margin: 8px 0 0; }
+  .young-options a { padding-block: 9px; }
+  .age-picks strong { flex: 1 0 100%; }
+  #age-help .age-picks { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .age-picks strong { grid-column: 1/-1; margin: 0 0 4px; }
+  .age-picks button { min-width: 0; padding: 8px 2px; }
+}
